@@ -314,7 +314,7 @@
       '<svg viewBox="0 0 600 400" xmlns="http://www.w3.org/2000/svg" role="group" aria-label="Esquema: um receptor e cinco círculos, cada um representando um tópico principal do site" focusable="false">' +
       rec + mols + '</svg>' +
       '<div class="scene-cap" id="scene-cap" aria-live="polite">' +
-        '<div data-state="idle" class="is-on"><p id="cap-hint">Passe o mouse sobre um círculo para ver o tópico. O maior é a terapia nutricional.</p></div>' +
+        '<div data-state="idle" class="is-on"><p id="cap-hint">Passe o mouse sobre um círculo para ver o tópico.</p></div>' +
         '<div data-state="active"></div></div></div>';
   }
 
@@ -323,7 +323,7 @@
     var scene = $('#scene', main); if (!scene) return;
     var svg = $('svg', scene), cap = $('#scene-cap', main), idle = $('[data-state=idle]', cap), act = $('[data-state=active]', cap);
     var coarse = window.matchMedia && window.matchMedia('(hover: none)').matches;
-    if (coarse) $('#cap-hint', main).textContent = 'Toque em um círculo para ver o tópico e toque de novo para abrir. O maior é a terapia nutricional.';
+    if (coarse) $('#cap-hint', main).textContent = 'Toque em um círculo para ver o tópico e toque de novo para abrir.';
     var cur = null;
 
     function offsetOf(dock) {
@@ -365,7 +365,7 @@
 
     $$('.mol', scene).forEach(function (a) {
       a.addEventListener('mouseenter', function () { if (!coarse) activate(a); });
-      a.addEventListener('focus', function () { activate(a); });
+      a.addEventListener('focus', function () { if (!coarse) activate(a); });
       a.addEventListener('blur', leaveSoon);
       a.addEventListener('click', function (ev) { if (coarse && cur !== a) { ev.preventDefault(); activate(a); } });
     });
@@ -585,35 +585,78 @@
   }
   function pending(text) { return '<p class="pending">' + text + '</p>'; }
 /* ---------------------------------------------------------------
-     Quadro-síntese (tabela) — usado na Seção 4
+     Quadro-síntese (tabela)
      --------------------------------------------------------------- */
-  function quadroHTML(q) {
-    if (!q || !q.linhas || !q.linhas.length) return '';
-    var head = '<tr>' + q.colunas.map(function (c) {
-      return '<th scope="col">' + esc(c) + '</th>';
-    }).join('') + '</tr>';
+function quadroHTML(q) {
+  if (!q || !q.linhas || !q.linhas.length) return '';
+  var qid = q.id || 'quadro';
 
-    var body = q.linhas.map(function (linha) {
-      return '<tr>' + linha.map(function (celula, i) {
-        var tag = i === 0 ? 'th' : 'td';
-        var scope = i === 0 ? ' scope="row"' : '';
-        return '<' + tag + scope + '>' + esc(celula) + '</' + tag + '>';
-      }).join('') + '</tr>';
-    }).join('');
+  // 1. Normaliza as colunas: string vira { label }, objeto mantém { label, subs }
+  var cols = q.colunas.map(function (c) {
+    return typeof c === 'string' ? { label: c, subs: null } : c;
+  });
 
-    return '<section class="blk quadro reveal" id="' + esc(q.id) + '" aria-labelledby="' + esc(q.id) + '-t">' +
-      '<h2 id="' + esc(q.id) + '-t">' + esc(q.titulo) + '</h2>' +
-      (q.intro ? '<p class="quadro-intro">' + esc(q.intro) + '</p>' : '') +
-      '<div class="quadro-wrap">' +
-        '<table class="quadro-tabela">' +
-          '<caption class="sr">' + esc(q.titulo) + '</caption>' +
-          '<thead>' + head + '</thead>' +
-          '<tbody>' + body + '</tbody>' +
-        '</table>' +
-      '</div>' +
-      (q.fonte ? '<p class="quadro-fonte">Fonte: ' + esc(q.fonte) + '</p>' : '') +
-    '</section>';
+  // 2. Total de colunas físicas (conta subcolunas)
+  var totalCols = cols.reduce(function (acc, c) {
+    return acc + (c.subs ? c.subs.length : 1);
+  }, 0);
+
+  // 3. Colgroup proporcional (primeira coluna = firstColWidth; o resto divide igual)
+  var firstW = parseFloat(q.firstColWidth || '18');
+  var restW = ((100 - firstW) / (totalCols - 1)).toFixed(2) + '%';
+  var colgroup = '<colgroup><col style="width:' + firstW + '%">';
+  for (var i = 0; i < totalCols - 1; i++) {
+    colgroup += '<col style="width:' + restW + '">';
   }
+  colgroup += '</colgroup>';
+
+  // 4. Cabeçalho: uma linha se não houver subcolunas; duas se houver
+  var hasGrouped = cols.some(function (c) { return c.subs; });
+  var thead;
+  if (hasGrouped) {
+    var row1 = '', row2 = '';
+    cols.forEach(function (c) {
+      if (c.subs) {
+        row1 += '<th scope="colgroup" colspan="' + c.subs.length + '">' + esc(c.label) + '</th>';
+        c.subs.forEach(function (s) {
+          row2 += '<th scope="col">' + esc(s) + '</th>';
+        });
+      } else {
+        row1 += '<th scope="col" rowspan="2">' + esc(c.label) + '</th>';
+      }
+    });
+    thead = '<tr>' + row1 + '</tr><tr>' + row2 + '</tr>';
+  } else {
+    thead = '<tr>' + cols.map(function (c) {
+      return '<th scope="col">' + esc(c.label) + '</th>';
+    }).join('') + '</tr>';
+  }
+
+  // 5. Corpo: o "\n" vira <br> (útil para quebrar faixas dentro de uma mesma célula)
+  var body = q.linhas.map(function (linha) {
+    return '<tr>' + linha.map(function (celula, i) {
+      var tag = i === 0 ? 'th' : 'td';
+      var scope = i === 0 ? ' scope="row"' : '';
+      var html = esc(celula).replace(/\n/g, '<br>');
+      return '<' + tag + scope + '>' + html + '</' + tag + '>';
+    }).join('') + '</tr>';
+  }).join('');
+
+  return '<section class="blk quadro reveal" id="' + esc(qid) +
+    '" aria-labelledby="' + esc(qid) + '-t">' +
+    '<h2 id="' + esc(qid) + '-t">' + esc(q.titulo) + '</h2>' +
+    (q.intro ? '<p class="quadro-intro">' + esc(q.intro) + '</p>' : '') +
+    '<div class="quadro-wrap">' +
+      '<table class="quadro-tabela">' +
+        '<caption class="sr">' + esc(q.titulo) + '</caption>' +
+        colgroup +
+        '<thead>' + thead + '</thead>' +
+        '<tbody>' + body + '</tbody>' +
+      '</table>' +
+    '</div>' +
+    (q.fonte ? '<p class="quadro-fonte">Fonte: ' + esc(q.fonte) + '</p>' : '') +
+  '</section>';
+}
   /* ---------------------------------------------------------------
      Páginas
      --------------------------------------------------------------- */
@@ -699,6 +742,7 @@
     var toc = [];
     if (hasPontos || draft) toc.push(['pontos', 'Pontos-chave']);
     if (it.figura) toc.push(['figura', 'Ilustração']);
+    if (it.quadro) toc.push([it.quadro.id, 'Quadro-síntese']);   // <— nova linha
     if (hasCorpo || draft) toc.push(['conteudo', 'Conteúdo']);
     if (hasLac || draft) toc.push(['lacunas', 'Lacunas e divergências']);
     if (it.ver.length) toc.push(['ver', 'Veja também']);
@@ -716,6 +760,7 @@
         (hasPontos ? '<ul>' + it.pontos.map(function (p) { return '<li>' + esc(p) + '</li>'; }).join('') + '</ul>' : pending('A preencher: de três a cinco frases curtas com os achados principais, cada uma com a sua fonte.')) + '</section>';
     }
     html += figureHTML(it.figura, 'figura');
+    html += quadroHTML(it.quadro);
     if (hasCorpo || draft) {
       html += '<section class="blk prose reveal" id="conteudo" aria-labelledby="conteudo-t"><h2 id="conteudo-t">Conteúdo</h2>' +
         (hasCorpo ? it.corpo.map(function (b) { return (b.titulo ? '<h3>' + esc(b.titulo) + '</h3>' : '') + b.paragrafos.map(function (p) { return '<p>' + esc(p) + '</p>'; }).join(''); }).join('')

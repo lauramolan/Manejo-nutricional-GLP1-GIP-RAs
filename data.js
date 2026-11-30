@@ -305,7 +305,7 @@
 
   // Figuras ilustrativas //
   secoes[0].figura = {
-  src: "Imagens/Imagem Seção 1.jpg",
+  src: "Imagens/Imagem Seção 1.png",
   alt: "Infográfico comparando hormônios nativos GLP-1 e GIP (degradação rápida pela DPP-4, meia-vida curta) com agonistas de GLP-1/GIP (semaglutida, tirzepatida, liraglutida) modificados com ácido graxo e albumina, que resistem à DPP-4 e têm meia-vida prolongada.",
   legenda: "Comparação entre hormônios nativos e agonistas de GLP-1/GIP. Enquanto os hormônios naturais (GLP-1 e GIP) são rapidamente degradados pela enzima DPP-4, os medicamentos agonistas (ex.: semaglutida, tirzepatida, liraglutida) possuem uma cadeia de ácido graxo ligada à albumina, o que confere maior estabilidade e meia-vida prolongada no organismo.",
   fonte: "elaboração própria com base em Memel et al. (2025), Dias et al. (2025) e McGuane et al. (2026)."
@@ -605,11 +605,46 @@ secoes[1].itens[5].corpo = [
       "O risco de inadequações decorre da combinação entre menor volume e variedade alimentar e o estado nutricional inicial: na obesidade, o excesso de adiposidade costuma coexistir com carências de micronutrientes, por baixa qualidade da dieta, metabolismo alterado e polifarmácia [5]. A obesidade, por si, associa-se a níveis subótimos de vitamina D e ferro, com déficits variáveis de folato, vitamina B12 e zinco; o fármaco não está estabelecido como causa independente, mas pode ampliar o risco em usuários suscetíveis [2]. Estudos transversais pequenos apontam consumo abaixo das recomendações para fibra, cálcio, ferro, magnésio, potássio, colina e vitaminas A, C, D e E [1,8,11,17], com fibra média de 14,5 g/dia (cerca da metade do recomendado) e vitamina D de apenas 4 µg/dia [1].",
       "A fonte quantitativa de maior peso é uma coorte retrospectiva com cerca de 461.382 adultos (aproximadamente 80% com DM2), dos quais 90% não tiveram contato com nutricionista antes do início. Deficiências nutricionais foram registradas em 12,7% aos 6 meses e 22,4% em 1 ano; a vitamina D foi a mais comum (7,5% e 13,6%), seguida de anemia ferropriva (2,1% e 4%) e vitaminas do complexo B (1,5% e 2,6%), com limitações por falta de dados dietéticos, de suplementos, de atividade física e de composição corporal [8,17,19]. Estudos mecanísticos menores sugerem plausibilidade biológica para o ferro: a semaglutida reduziu de modo acentuado a absorção intestinal do mineral (pico sérico de cerca de 7 a 10 µg/dL contra 28 a 35 µg/dL em não usuários de incretinomiméticos), provavelmente pelo retardo do esvaziamento e pela alteração da motilidade gástrica [19]. Relatos de vômitos prolongados ou ingestão muito baixa motivam atenção precoce à tiamina, pelo risco de sequelas neurológicas rápidas, como a encefalopatia de Wernicke [2,5,14].",
       "Quanto aos limiares energéticos, alguns usuários chegam a ingerir menos de 800 kcal/dia no início do tratamento [8], e propõem-se pisos de cerca de 1.200 kcal/dia para muitas mulheres e 1.500 kcal/dia para muitos homens, o que dá base para considerar a ingestão absoluta ao avaliar o risco [2]. Como os instrumentos convencionais de triagem dependem de IMC ou de perda de peso involuntária e o Global Leadership Initiative on Malnutrition (GLIM) tem aplicabilidade restrita, a Patient-Generated Subjective Global Assessment Short Form (PG-SGA SF) pode ser preferível, embora não exista ferramenta validada específica para usuários desses fármacos [5]. Também são sugeridos checklists breves, como Rapid Eating Assessment for Participants Short Version (REAP-S), adesão à dieta mediterrânea, consumo proteico, hábito intestinal, sintomas gastrointestinais, hidratação e Sick, Control, One Stone, Fat, Food (SCOFF), quando indicado, para triagem, aconselhamento e acompanhamento, e não como critério de elegibilidade [21].",
-      "Quadro 2 – Exames laboratoriais ou instrumentos de triagem propostos na literatura\nExames laboratoriais ou instrumentos propostos | Observações dos autores\nPrincipais: ferro, vitaminas D e B12; conforme o contexto: cálcio, magnésio, zinco, tiamina, folato e potássio | Foco em pacientes de maior risco; avaliação basal e reavaliação no primeiro ano; cuidado na interpretação\nFerritina, saturação de transferrina, vitaminas D e B12, folato, tiamina, cálcio, controle glicêmico e função renal | Auxiliam a diferenciar remodelação tecidual favorável de adaptação nutricionalmente pobre; guiar-se por grupos prioritários\nHemograma, ferritina, ferro, vitaminas D e B12, folato, cálcio, painel metabólico, albumina, magnésio e testes funcionais | Monitorização basal e longitudinal para avaliar o impacto nutricional\nHemograma, ferritina, vitaminas D e B12, tiamina, folato, cálcio, magnésio, zinco, albumina ou pré-albumina, com avaliação nutricional | Abordagem individualizada por risco; triagem na fase de perda rápida, painel mais amplo aos 6 meses e avaliação anual\nExames: hemograma, ferritina, ferro, vitaminas D e B12, folato, cálcio, paratormônio, magnésio e albumina; triagem: PG-SGA SF | Monitoramento laboratorial deve ser direcionado; o GLIM tem aplicabilidade limitada e ainda não há ferramenta validada específica\nExames: vitaminas D e B12, ferro, folato, cálcio, magnésio e eletrólitos; triagem: ferramentas e checklists rápidos | Usar como triagem, aconselhamento e monitoramento nutricional, não como critérios de elegibilidade\nFonte: elaboração própria, a partir de [5,8,14,18,19,21].",
       "Uma abordagem individualizada e baseada em risco parece mais adequada que a triagem universal. Os grupos prioritários são idosos, pessoas após cirurgia bariátrica, com doenças gastrointestinais ou deficiências prévias, com dieta de baixa qualidade, com perda de peso rápida e com náuseas ou vômitos prolongados [18,19]. A interpretação dos exames exige cuidado durante a perda de peso: a ferritina é um reagente de fase aguda e pode estar dentro da referência enquanto mascara depleção de ferro na inflamação crônica da obesidade, e a vitamina B12 sérica tem sensibilidade limitada em sua faixa limítrofe [18]."
     ]
   }
 ];
+
+secoes[1].itens[5].quadro = {
+  id: "quadro-exames-laboratoriais",
+  titulo: "Exames laboratoriais propostos na avaliação nutricional de usuários de GLP1/GIP-RAs",
+  firstColWidth: "24%",
+  colunas: ["Exame", "Periodicidade", "Observações"],
+  linhas: [
+    ["Ferro (ferritina e saturação de transferrina)", "Basal e reavaliação no 1º ano",
+      "Principal. Diferencia remodelação tecidual favorável de adaptação nutricionalmente pobre."],
+    ["Vitamina D", "Basal e reavaliação no 1º ano",
+      "Principal. Interpretar com cautela; ajustar a suplementação ao resultado."],
+    ["Vitamina B12", "Basal e reavaliação no 1º ano",
+      "Principal. Individualizar conforme risco (vegetarianos, idosos, uso de metformina)."],
+    ["Folato", "Basal e anual",
+      "Principal. Incluído nos painéis ampliados; apoia a interpretação da B12."],
+    ["Hemograma", "Basal e aos 6 meses",
+      "Suporte. Apoia a interpretação de ferro, B12 e folato."],
+    ["Glicemia e função renal", "Basal e anual",
+      "Suporte. Acompanhamento metabólico longitudinal."],
+    ["Cálcio", "Basal, aos 6 meses e anual",
+      "Conforme contexto. Individualizar por risco; priorizar fontes alimentares antes de suplementar."],
+    ["Magnésio", "Basal e aos 6 meses",
+      "Conforme contexto. Atenção a perdas por sintomas gastrointestinais."],
+    ["Zinco", "Aos 6 meses",
+      "Conforme contexto. Integra o painel ampliado em grupos de maior risco."],
+    ["Tiamina", "Basal e aos 6 meses",
+      "Conforme contexto. Prioridade em pós-bariátricos, idosos e vômitos persistentes."],
+    ["Potássio e eletrólitos", "Basal, conforme sintomas",
+      "Conforme contexto. Atenção a perdas por vômitos e diarreia."],
+    ["Albumina ou pré-albumina", "Junto à avaliação nutricional",
+      "Conforme contexto. Complementa a avaliação; interpretar no contexto clínico."],
+    ["Paratormônio (PTH)", "Anual",
+      "Conforme contexto. Avaliação do metabolismo ósseo e do cálcio."]
+  ],
+  fonte: "elaboração pela autora, a partir de Arslan (2026); Dobbie et al. (2026); McGuane et al. (2026); Simancas-Racines et al. (2026); Urbina et al. (2026); Zambrano-Villacres et al. (2026)."
+};
 secoes[1].itens[5].pontos = [
   "A obesidade já pode coexistir com carências de micronutrientes antes do tratamento [2,5].",
   "Em uma grande coorte, deficiências nutricionais foram registradas em 12,7% aos 6 meses e em 22,4% em 1 ano, sobretudo de vitamina D [8,17,19].",
@@ -642,8 +677,8 @@ secoes[1].itens[6].lacunas = [
 secoes[1].itens[6].divergencias = [];
 
 /* ============================================================
-   CONTEÚDO DA SEÇÃO 3 — COMPOSIÇÃO CORPORAL E MASSA MUSCULAR
-   ============================================================ */
+SEÇÃO 3 — COMPOSIÇÃO CORPORAL E MASSA MUSCULAR
+============================================================ */
 
 /* ---------- 3.1 Alterações da composição corporal durante o tratamento ---------- */
 secoes[2].itens[0].corpo = [
@@ -668,14 +703,33 @@ secoes[2].itens[0].divergencias = [];
 secoes[2].itens[1].corpo = [
   {
     paragrafos: [
-"A perda de massa muscular durante a redução de peso é bem documentada e integra a perda de massa magra, que inclui o músculo esquelético [3]. Com os incretinomiméticos, a preocupação central é a proporção do músculo na perda ponderal e se ela traz alterações clínicas ao usuário. Perdas de peso rápidas e de grande magnitude, seja com agonistas, cirurgia bariátrica ou dietas de muito baixa caloria, costumam reduzir massa gorda, massa magra e densidade óssea [10]. Os valores variam amplamente entre as revisões (Quadro 3). Como a massa magra inclui órgãos e água corporal e não equivale a músculo esquelético [2], os percentuais do quadro devem ser lidos como indicadores indiretos de perda de massa muscular.",
-      "Quadro 3 – Proporção da perda de peso atribuída à massa magra ou muscular, por contexto\nPercentual da perda de peso | Contexto\n11% a 50% de massa magra | Redução de peso em geral\nAté 25% a 30% de massa muscular | Redução de peso em geral\nCerca de 24% a 30% de massa magra | Obesidade sarcopênica\nCerca de 20% a 40% de massa livre de gordura | Terapia com agonistas de GLP-1R\n0% a 60% de massa muscular | Terapia com agonistas de GLP-1R\nCerca de 20% da massa muscular (10% a 15% em mulheres; 20% a 25% em homens) | Terapia com agonistas de GLP-1R\nMenos de 20% de massa muscular; 40% a 60% de massa magra | Terapia com agonistas de GLP-1R\nCerca de 45% e 25,7% de massa magra | Terapia com semaglutida e tirzepatida, respectivamente\nFonte: elaboração própria, a partir de [1,2,3,4,5,7,8,10,14,21].",
+      "A perda de massa muscular durante a redução de peso é bem documentada e integra a perda de massa magra, que inclui o músculo esquelético [3]. Com os incretinomiméticos, a preocupação central é a proporção do músculo na perda ponderal e se ela traz alterações clínicas ao usuário. Perdas de peso rápidas e de grande magnitude, seja com agonistas, cirurgia bariátrica ou dietas de muito baixa caloria, costumam reduzir massa gorda, massa magra e densidade óssea [10]. Os valores variam amplamente entre as revisões (Quadro 3). Como a massa magra inclui órgãos e água corporal e não equivale a músculo esquelético [2], os percentuais do quadro devem ser lidos como indicadores indiretos de perda de massa muscular.",
       "Preservar a função do músculo esquelético, incluindo força e capacidade metabólica, é uma meta terapêutica crítica para os desfechos de longo prazo. Embora a perda de massa magra pareça menos pronunciada que a de massa adiposa, a significância clínica de reduções musculares, mesmo modestas, permanece incerta, em especial em idosos e pessoas com risco de sarcopenia. O tecido magro tem maior taxa metabólica que o adiposo, o que torna sua preservação relevante para a saúde metabólica, a função física e a manutenção do peso [16]. Uma revisão sistemática de ECRs relatou reduções pequenas de massa magra, em geral proporcionais à perda de peso total [12]. Ainda assim, a função muscular e os desfechos de longo prazo não são avaliados de modo consistente nos ensaios, e os grupos de maior risco precisam de maior exploração. Destaca-se a obesidade sarcopênica (adiposidade excessiva com menor massa e função muscular) como agravante das limitações físicas e dos desfechos adversos em idosos e pré-frágeis [5].",
       "Os mecanismos da redução de massa muscular são compartilhados: supressão do apetite e consequente déficit energético sustentado, menor ingestão proteica, saciedade precoce, esvaziamento gástrico lentificado, náusea, vômito, constipação, mudanças no paladar e nas preferências alimentares e menor carga mecânica, quando a perda de peso ocorre sem exercício resistido que sinalize a retenção musculoesquelética. Parte da remodelação pode ser adaptativa, com redução de gordura ectópica, de lipídio intramuscular, de inflamação e de estoques de fluido e glicogênio [14]. A distinção entre perda muscular adaptativa e maladaptativa é essencial para compreender a qualidade, e não só a quantidade, da perda de peso [16]. A proteína estimula a síntese proteica muscular ao fornecer sinalização anabólica e precursores de aminoácidos [4]; já a restrição calórica intensa, com ingestão proteica abaixo do recomendado e sem atividade física adequada, pode exacerbar a perda muscular [7].",
       "O grau da redução é influenciado pela gravidade do déficit calórico, pela rapidez da perda ponderal, pela ingestão proteica inadequada, pela idade avançada, pela perimenopausa ou menopausa, pela baixa testosterona, pelo sedentarismo e pela ausência de exercício resistido. Entre as consequências da depleção de massa muscular e óssea estão incapacidade ou deficiência física, quedas, fraturas, complicações cirúrgicas, redução da qualidade de vida e menor sobrevida [10]. A perda de massa magra pode ser maior com incretinomiméticos do que com dieta isolada e semelhante à da cirurgia metabólico-bariátrica, mas ECRs não estabeleceram que seja danosa em nível populacional; o significado para força, função e saúde óssea permanece incerto e possivelmente mais relevante em idosos, em pessoas com baixa massa e função muscular e em pré-fragilidade ou fragilidade [5]."
     ]
   }
 ];
+secoes[2].itens[1].quadro = {
+  id: "quadro-perda-massa-muscular",
+  titulo: "Quadro - Percentual da perda de peso correspondente a compartimentos magros",
+  intro: "Proporção da perda de peso atribuída à massa magra, à massa livre de gordura e à massa muscular em diferentes contextos clínicos.",
+  firstColWidth: "24%",
+  colunas: [
+    "Contexto",
+    {
+      label: "Percentual da perda de peso (%)",
+      subs: ["Massa magra", "Massa livre de gordura", "Massa muscular"]
+    }
+  ],
+  linhas: [
+    ["Redução de peso, em geral", "11 a 50", "–", "25 a 30"],
+    ["Obesidade sarcopênica",      "24 a 30", "–", "–"],
+    ["Terapia com GLP1/GIP-RA",    "40 a 60", "20 a 40",
+      "~20\n10 a 15 em mulheres\n20 a 25 em homens"]
+  ],
+  fonte: "elaboração pela autora, a partir de Christensen et al. (2024); Korus et al. (2025); Dobbie et al. (2026); Zambrano-Villacres et al. (2026); Dias et al. (2025); Mozaffarian et al. (2025); McGuane et al. (2026); Al-Najim et al. (2025); Santic et al. (2026); Arslan (2026)."
+};
 secoes[2].itens[1].pontos = [
   "Massa magra não equivale a músculo esquelético; os percentuais do Quadro 3 são indicadores indiretos [2].",
   "Déficit calórico intenso, proteína insuficiente e ausência de exercício resistido agravam a perda muscular [7].",
@@ -750,18 +804,17 @@ secoes[2].itens[4].lacunas = [
 secoes[2].itens[4].divergencias = [];
 
 /* ============================================================
-   CONTEÚDO DA SEÇÃO 4 — TERAPIA NUTRICIONAL
-   ============================================================ */
+CONTEÚDO DA SEÇÃO 4 — TERAPIA NUTRICIONAL
+============================================================ */
 
 /* ---------- 4.1 Macronutrientes e micronutrientes ---------- */
 secoes[3].itens[0].corpo = [
   {
     paragrafos: [
       "Energia. As terapias com incretinas reduzem a ingestão de todos os macronutrientes [5]. A redução espontânea é dose-dependente e decorre de vias centrais do apetite e, ao menos transitoriamente, do esvaziamento gástrico retardado; há mudanças pequenas, porém favoráveis, na seleção de macronutrientes (menor densidade energética e menos alimentos discricionários) [2]. Como a adequação de micronutrientes depende da energia total consumida, a restrição calórica agressiva eleva o risco de inadequação quando não há seleção alimentar cuidadosa ou suplementação. Por isso, recomendam-se pisos energéticos pragmáticos de cerca de 1.200 kcal/dia para muitas mulheres e 1.500 kcal/dia para muitos homens, individualizados por idade, tamanho corporal, atividade física, velocidade de perda de peso e comorbidades [2]. O consenso de especialistas usa limiares semelhantes para classificar o risco: ingestão inferior a 1.500 kcal/dia indicaria risco elevado de deficiência, e inferior a 1.200 kcal/dia justificaria considerar suplementação [5].",
-      "Proteína. As metas variam entre as fontes (quadro abaixo). Parte da diferença decorre do peso de referência adotado (ajustado ou alvo) e não apenas de divergência clínica [2,7].",
-      "Recomenda-se priorizar fontes de proteína de alta qualidade, com metas de 0,3 a 0,4 g/kg por refeição, de modo a alcançar de 2,5 a 3,0 g de leucina, e concentrar o consumo na primeira refeição, para contornar a anorexia matinal [2]. Também se sugere distribuir a proteína entre as refeições e iniciar cada refeição por uma pequena porção proteica, para otimizar a saciedade e a síntese proteica muscular [5]. Uma coorte relatou que maior proporção de proteína vegetal se correlacionou a maior perda de peso e a menor perda de massa magra, e os autores supõem que o efeito desfavorável da proteína animal possa refletir o consumo simultâneo de ultraprocessados ricos em sódio e gordura saturada, o que requer mais investigação [7].",
+      "Proteína. As metas variam entre as fontes. Parte da diferença decorre do peso de referência adotado (ajustado ou alvo) e não apenas de divergência clínica [2,7]. Recomenda-se priorizar fontes de proteína de alta qualidade, com metas de 0,3 a 0,4 g/kg por refeição, de modo a alcançar de 2,5 a 3,0 g de leucina, e concentrar o consumo na primeira refeição, para contornar a anorexia matinal [2]. Também se sugere distribuir a proteína entre as refeições e iniciar cada refeição por uma pequena porção proteica, para otimizar a saciedade e a síntese proteica muscular [5]. Uma coorte relatou que maior proporção de proteína vegetal se correlacionou a maior perda de peso e a menor perda de massa magra, e os autores supõem que o efeito desfavorável da proteína animal possa refletir o consumo simultâneo de ultraprocessados ricos em sódio e gordura saturada, o que requer mais investigação [7].",
       "Demais macronutrientes e padrão alimentar. As fontes oferecem orientações sobre a qualidade do padrão alimentar, e não metas numéricas. Aconselha-se priorizar a densidade de nutrientes, e não apenas a redução calórica, com alimentos que combinem proteína e micronutrientes (laticínios ou alternativas fortificadas, ovos, leguminosas, pescados, carnes magras, oleaginosas e vegetais); quem faz apenas uma ou duas refeições pequenas ao dia pode precisar de aconselhamento explícito para priorizar alimentos ricos em nutrientes [18]. O padrão deve envolver ampla variedade de alimentos minimamente processados (frutas, vegetais, grãos integrais, leguminosas, proteínas magras, castanhas, sementes e óleos vegetais), com redução de ultraprocessados, carboidratos refinados, bebidas açucaradas e carnes vermelhas e processadas, em refeições porcionadas e em intervalos regulares; padrões restritivos, como o cetogênico e o jejum intermitente, devem ser monitorados para não agravar deficiências [8]. O padrão mediterrâneo tem forte base cardiometabólica e é compatível com o menor apetite e volume das refeições, com variante hiperproteica potencialmente vantajosa para manter a massa magra. A restrição moderada de carboidratos (< 130 g/dia) pode auxiliar a glicemia em pessoas com DM2, mas o risco de baixa ingestão de fibras e de constipação exige atenção, e abordagens híbridas cetogênico-mediterrâneas têm efeitos metabólicos de curto prazo heterogêneos e dados de longo prazo limitados [21]. Recomenda-se monitorar os carboidratos para evitar complicações relacionadas à cetose, sobretudo em pessoas com diabetes [1], e um plano alimentar individualizado que minimize as oscilações entre dias úteis e fins de semana [7]. Quanto aos lipídios, não há metas: a orientação se restringe a evitar alimentos gordurosos durante a náusea [2] e a optar por gorduras líquidas insaturadas [5].",
-      "Micronutrientes. Pessoas com obesidade frequentemente têm estado micronutricional basal subótimo, sobretudo de vitaminas D, A e E e de ferro, além de folato, vitamina B12, zinco, magnésio, cálcio, potássio, fibra e colina [1,2,8]. A terapia não está estabelecida como causa direta independente, embora a menor ingestão, a náusea, a saciedade precoce e os vômitos possam reduzir a qualidade da dieta e elevar o risco nos indivíduos suscetíveis [2]. O declínio calórico costuma durar de três a seis meses, e reservas nutricionais prévias podem compensá-lo, de modo que é importante identificar pacientes vulneráveis antes do início do tratamento [1]. Propõe-se monitoramento liderado por nutricionista, resumido abaixo [2].",
+      "Micronutrientes. Pessoas com obesidade frequentemente têm estado micronutricional basal subótimo, sobretudo de vitaminas D, A e E e de ferro, além de folato, vitamina B12, zinco, magnésio, cálcio, potássio, fibra e colina [1,2,8]. A terapia não está estabelecida como causa direta independente, embora a menor ingestão, a náusea, a saciedade precoce e os vômitos possam reduzir a qualidade da dieta e elevar o risco nos indivíduos suscetíveis [2]. O declínio calórico costuma durar de três a seis meses, e reservas nutricionais prévias podem compensá-lo, de modo que é importante identificar pacientes vulneráveis antes do início do tratamento [1]. Propõe-se monitoramento liderado por nutricionista [2].",
       "Dietas vegetarianas e veganas exigem planejamento prévio de suplementação de B12 e de alimentos fortificados; na DRC não dialítica de estágios 3 a 5, a suplementação indiscriminada deve ser evitada, com decisões coordenadas com nefrologista [2]."
     ]
   }
@@ -824,10 +877,67 @@ secoes[3].itens[2].divergencias = [];
 secoes[3].itens[3].corpo = [
   {
     paragrafos: [
-      "A suplementação deve ser individualizada e guiada por exames e sintomas. As doses abaixo são as descritas nas fontes, e a maior parte da evidência é indireta, extraída de restrição calórica, de idosos e de nutrição bariátrica, sem ensaios clínicos randomizados específicos para usuários de incretinomiméticos."
+      "A suplementação deve ser individualizada e guiada por exames e sintomas. As doses acima são as descritas nas fontes, e a maior parte da evidência é indireta, extraída de restrição calórica, de idosos e de nutrição bariátrica, sem ensaios clínicos randomizados específicos para usuários de incretinomiméticos."
     ]
   }
 ];
+secoes[3].itens[3].quadro = {
+  id: "quadro-suplementacao",
+  titulo: "Suplementos descritos na literatura para usuários de GLP1/GIP-RA",
+  firstColWidth: "20%",
+  colunas: ["Suplemento", "Dose descrita", "Quando considerar", "Base de evidência"],
+  linhas: [
+    ["Proteína (alimentação e suplementos orais)",
+      "1,2 a 1,5 g/kg/dia, podendo chegar a 1,6 a 2,0 g/kg/dia em pessoas fisicamente ativas; 0,3 a 0,4 g/kg por refeição (cerca de 25 a 35 g) [2,12]",
+      "Alimentação habitual não supre a meta: saciedade precoce severa, náuseas, aversão a carnes, prevenção da perda de massa magra e sarcopenia [2,12,14]",
+      "Sem ECRs específicos; evidência indireta de restrição calórica, idosos e cirurgia bariátrica [14]"],
+    ["Leucina e β-hidroxi-β-metilbutirato (HMB)",
+      "2,5 a 3,0 g de leucina por refeição ou cerca de 3 g/dia de HMB [2,14]",
+      "Preservar massa magra [2,14]",
+      "Sem evidência clínica direta [14]"],
+    ["Vitamina D e cálcio",
+      "Vitamina D: 1.000 a 2.000 UI/dia (ou posologia individualizada para corrigir déficit); cálcio: 1.000 a 1.200 mg/dia [14]",
+      "Deficiência sérica comprovada, consumo insuficiente de laticínios ou alto risco de redução da densidade mineral óssea com emagrecimento rápido [2,14,21]",
+      "Evidência direta limitada e observacional; deficiência de vitamina D em até 13,6% aos 12 meses; esquemas adaptados de protocolos nutricionais e bariátricos [14,17,19]"],
+    ["Ferro",
+      "Individualizada, guiada por ferritina, saturação de transferrina e hemograma [2,14,19]",
+      "Estoques reduzidos, anemia ferropriva, ingestão muito baixa de fontes animais ou perdas sanguíneas [2,14,19]",
+      "Evidência observacional limitada: ferritina 26% a 30% menor em usuários que em outros tratamentos; sem ECRs de intervenção [19]"],
+    ["Vitamina B12 e folato",
+      "Ajustada à dosagem sérica e a marcadores de anemia macrocítica ou megaloblástica [2,14,17,19]",
+      "Uso de metformina, histórico de cirurgia bariátrica, dietas vegetarianas ou veganas, anemia macrocítica ou sintomas neuropáticos [2,14,17,19]",
+      "Evidência direta limitada e observacional (declínios de B12 em coortes de alto risco e usuários de metformina) [17]"],
+    ["Tiamina",
+      "Reposição empírica e imediata, por via oral ou parenteral, conforme o quadro clínico [2,18]",
+      "Urgência em vômitos persistentes, náuseas refratárias, restrição calórica extrema (< 800 kcal/dia) ou suspeita de encefalopatia de Wernicke [2,18]",
+      "Evidência direta limitada, de farmacovigilância e relatos de caso [2,18]"],
+    ["Zinco e magnésio",
+      "Zinco: 15 a 25 mg/dia (limite de 25 mg, para evitar inibição da absorção de cobre); magnésio: 300 a 400 mg/dia [4,14]",
+      "Zinco: dietas restritas, eflúvio telógeno (queda acentuada de cabelo) e dificuldade de cicatrização; magnésio: dieta de baixa qualidade, constipação, cãibras ou suporte neuromuscular [18]",
+      "Sem ensaios diretos; evidência indireta de baixa ingestão e de menores níveis séricos em coortes e na prática nutricional [14,18]"],
+    ["Creatina monoidratada",
+      "3 a 5 g/dia, de forma contínua [9,12,14]",
+      "Treinamento resistido, idosos ou obesidade sarcopênica, para preservar força e massa muscular no déficit calórico [9,12,14]",
+      "Sem evidência direta com incretinomiméticos; forte evidência indireta na população geral e idosa que pratica exercício resistido [9,12,14]"],
+    ["Ômega-3 (EPA e DHA)",
+      "2 a 4 g/dia de óleo de peixe [9]",
+      "Suporte anti-inflamatório, mitigação do catabolismo proteico e estímulo à via mTOR de síntese muscular na restrição calórica [4]",
+      "Sem evidência clínica direta; evidência indireta e limitada [14]"],
+    ["Fibras solúveis (psilio)",
+      "Fibras totais de 25 a 38 g/dia, introduzidas gradualmente e com ingestão hídrica adequada [14]",
+      "Constipação decorrente do retardo do esvaziamento gástrico e melhora da tolerabilidade digestiva [4,14]",
+      "Evidência direta limitada, apoiada em consensos e diretrizes para manejo sintomático; sem efeito direto na massa muscular [4,14]"],
+    ["Gengibre, probióticos, colostro bovino e L-glutamina",
+      "Variáveis e individualizadas",
+      "Gengibre: náuseas; probióticos, colostro e L-glutamina: diarreia persistente, disbiose ou comprometimento da integridade da mucosa [4]",
+      "Evidência direta muito limitada: estudos-piloto pontuais (colostro e gengibre) e recomendações de especialistas [4]"],
+    ["Polivitamínico",
+      "1 dose diária formulada para atender a 100% das necessidades diárias recomendadas (DRIs) [10,14]",
+      "Ingestão calórica persistentemente abaixo do piso energético ou extrema monotonia alimentar [10,14]",
+      "Sem evidência direta; apoia-se na nutrição bariátrica e em protocolos de déficits calóricos intensos [2,14]"]
+  ],
+  fonte: "elaboração própria com base nas referências citadas em cada linha."
+};
 secoes[3].itens[3].pontos = [
   "Individualizar a suplementação por exames, sintomas e risco; a conduta é, em geral, sustentada por evidência indireta [14].",
   "Tiamina é urgência diante de vômitos persistentes, restrição calórica extrema ou suspeita de encefalopatia de Wernicke [2,18].",

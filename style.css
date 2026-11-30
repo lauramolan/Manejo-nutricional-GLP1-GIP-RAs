@@ -687,6 +687,7 @@ body { background: var(--paper); }
 
 .quadro-wrap {
   overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
   border: 1px solid var(--line, #e5e2da);
   border-radius: 12px;
   background: #fff;
@@ -694,20 +695,22 @@ body { background: var(--paper); }
 
 .quadro-tabela {
   width: 100%;
+  max-width: 100%;
+  table-layout: fixed;
   border-collapse: collapse;
   font-size: 0.95rem;
   line-height: 1.45;
-  min-width: 640px;
 }
 
 .quadro-tabela thead th {
-  background: #663f46;        /* cor da marca (mesma do destaque) */
+  background: #663f46;
   color: #f4fbf7;
   text-align: left;
   padding: 0.85rem 1rem;
   font-weight: 600;
   font-size: 0.9rem;
   letter-spacing: 0.01em;
+  overflow-wrap: anywhere;
 }
 
 .quadro-tabela tbody th,
@@ -715,6 +718,9 @@ body { background: var(--paper); }
   padding: 0.8rem 1rem;
   vertical-align: top;
   border-top: 1px solid var(--line, #e5e2da);
+  overflow-wrap: anywhere;
+  word-break: break-word;
+  hyphens: auto;
 }
 
 .quadro-tabela tbody th {
@@ -722,7 +728,6 @@ body { background: var(--paper); }
   font-weight: 600;
   color: #3c362a;
   background: #faf8f4;
-  white-space: nowrap;
 }
 
 .quadro-tabela tbody tr:nth-child(even) td { background: #fcfbf8; }
@@ -734,9 +739,9 @@ body { background: var(--paper); }
   font-style: italic;
 }
 
-/* Em telas estreitas, rolagem horizontal em vez de quebrar colunas */
+/* Mobile */
 @media (max-width: 720px) {
-  .quadro-tabela { min-width: 560px; font-size: 0.9rem; }
+  .quadro-tabela { font-size: 0.88rem; }
   .quadro-tabela thead th,
   .quadro-tabela tbody th,
   .quadro-tabela tbody td { padding: 0.7rem 0.75rem; }
