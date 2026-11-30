@@ -584,7 +584,36 @@
       '<figcaption><span class="fig-leg">' + esc(f.legenda || '') + '</span>' + (f.fonte ? '<span class="fig-src">Fonte: ' + esc(f.fonte) + '</span>' : '') + '</figcaption></figure>';
   }
   function pending(text) { return '<p class="pending">' + text + '</p>'; }
+/* ---------------------------------------------------------------
+     Quadro-síntese (tabela) — usado na Seção 4
+     --------------------------------------------------------------- */
+  function quadroHTML(q) {
+    if (!q || !q.linhas || !q.linhas.length) return '';
+    var head = '<tr>' + q.colunas.map(function (c) {
+      return '<th scope="col">' + esc(c) + '</th>';
+    }).join('') + '</tr>';
 
+    var body = q.linhas.map(function (linha) {
+      return '<tr>' + linha.map(function (celula, i) {
+        var tag = i === 0 ? 'th' : 'td';
+        var scope = i === 0 ? ' scope="row"' : '';
+        return '<' + tag + scope + '>' + esc(celula) + '</' + tag + '>';
+      }).join('') + '</tr>';
+    }).join('');
+
+    return '<section class="blk quadro reveal" id="' + esc(q.id) + '" aria-labelledby="' + esc(q.id) + '-t">' +
+      '<h2 id="' + esc(q.id) + '-t">' + esc(q.titulo) + '</h2>' +
+      (q.intro ? '<p class="quadro-intro">' + esc(q.intro) + '</p>' : '') +
+      '<div class="quadro-wrap">' +
+        '<table class="quadro-tabela">' +
+          '<caption class="sr">' + esc(q.titulo) + '</caption>' +
+          '<thead>' + head + '</thead>' +
+          '<tbody>' + body + '</tbody>' +
+        '</table>' +
+      '</div>' +
+      (q.fonte ? '<p class="quadro-fonte">Fonte: ' + esc(q.fonte) + '</p>' : '') +
+    '</section>';
+  }
   /* ---------------------------------------------------------------
      Páginas
      --------------------------------------------------------------- */
@@ -721,11 +750,15 @@
   function pageSec(sec) {
     var i = S.secoes.indexOf(sec), prev = S.secoes[i - 1], next = S.secoes[i + 1];
     function sPN(x) { return x ? { id: x.id, titulo: x.titulo, secao: null } : null; }
-    var toc = []; if (sec.figura) toc.push(['figura', 'Mapa de leitura']); toc.push(['subs', 'Subtópicos']);
+    var toc = [];
+if (sec.figura) toc.push(['figura', 'Mapa de leitura']);
+if (sec.quadro) toc.push([sec.quadro.id, 'Quadro-síntese']);
+toc.push(['subs', 'Subtópicos']);
     var html = breadcrumb([['Início', '#/'], [sec.id + ' ' + sec.titulo, '#/' + sec.id]]) +
       '<article class="art' + (sec.destaque ? ' is-feat' : '') + '">' +
       '<header class="art-head reveal"><h1><span class="h-num">' + sec.id + '</span>' + esc(sec.titulo) + '</h1><p class="lead">' + esc(sec.descricao) + '</p></header>' +
       figureHTML(sec.figura, 'figura') +
+      quadroHTML(sec.quadro) +
       '<section class="blk reveal" id="subs" aria-labelledby="subs-t"><h2 id="subs-t">Subtópicos desta seção</h2><ul class="sublist">' +
       sec.itens.map(function (it) { return '<li><a href="#/' + it.id + '"><span class="see-n">' + it.id + '</span><span class="see-t"><strong>' + esc(it.titulo) + '</strong><span>' + esc(it.escopo) + '</span></span>' + ICON.arrow + '</a></li>'; }).join('') +
       '</ul></section>' + pageNav(sPN(prev), sPN(next), 'Seção anterior', 'Próxima seção') + '</article>';
