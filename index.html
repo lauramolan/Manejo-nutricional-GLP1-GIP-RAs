@@ -19,7 +19,103 @@
 <div class="ov" id="ov" hidden></div>
 <aside class="drawer" id="drawer" aria-label="Menu" aria-hidden="true"></aside>
 
-<main id="main" tabindex="-1"></main>
+<main id="main" tabindex="-1">
+  <section class="quadro-sintese" id="quadro-sintese" aria-labelledby="qs-titulo">
+  <h3 id="qs-titulo">Resumo das recomendações: energia e macronutrientes</h3>
+  <p class="qs-intro">
+    O quadro reúne as recomendações descritas nas fontes para energia e macronutrientes.
+    As metas derivam sobretudo de consensos e de evidência indireta e podem divergir entre
+    as fontes; devem ser individualizadas e lidas como apoio à decisão clínica, e não como protocolo.
+  </p>
+
+  <div class="qs-filtros" role="group" aria-label="Filtrar por componente">
+    <button type="button" class="qs-chip" data-filtro="todos" aria-pressed="true">Todos</button>
+    <button type="button" class="qs-chip" data-filtro="energia" aria-pressed="false">Energia</button>
+    <button type="button" class="qs-chip" data-filtro="proteina" aria-pressed="false">Proteína</button>
+    <button type="button" class="qs-chip" data-filtro="carboidratos" aria-pressed="false">Carboidratos</button>
+    <button type="button" class="qs-chip" data-filtro="lipidios" aria-pressed="false">Lipídios</button>
+    <button type="button" class="qs-chip" data-filtro="fibras" aria-pressed="false">Fibras</button>
+    <button type="button" class="qs-chip" data-filtro="padrao" aria-pressed="false">Padrão alimentar</button>
+    <button type="button" class="qs-chip" data-filtro="hidratacao" aria-pressed="false">Hidratação</button>
+    <button type="button" class="qs-chip" data-filtro="micronutrientes" aria-pressed="false">Micronutrientes</button>
+  </div>
+  <p class="qs-status" aria-live="polite"></p>
+
+  <div class="qs-scroll" tabindex="0" role="region" aria-labelledby="qs-legenda">
+    <table class="qs-tabela">
+      <caption id="qs-legenda">
+        Quadro-síntese: terapia nutricional para usuários de agonistas de GLP-1R e GIPR (energia e macronutrientes)
+      </caption>
+      <thead>
+        <tr>
+          <th scope="col">Componente</th>
+          <th scope="col">Recomendação descrita</th>
+          <th scope="col">Observações e ressalvas</th>
+          <th scope="col">Tópico</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr data-grupo="energia">
+          <th scope="row" data-label="Componente">Energia</th>
+          <td data-label="Recomendação descrita">Piso energético individualizado: cerca de 1.200 kcal/dia (mulheres) e 1.500 kcal/dia (homens) [2]</td>
+          <td data-label="Observações e ressalvas">Ajustar por idade, tamanho corporal, atividade física, velocidade de perda de peso e comorbidades [2]. Ingestão &lt; 1.500 kcal/dia indica risco elevado de deficiência de micronutrientes, e &lt; 1.200 kcal/dia justifica considerar suplementação [5]. Alguns usuários ingerem &lt; 800 kcal/dia no início do tratamento [1,8]</td>
+          <td data-label="Tópico">4.1</td>
+        </tr>
+        <tr data-grupo="proteina">
+          <th scope="row" data-label="Componente">Proteína (total)</th>
+          <td data-label="Recomendação descrita">1,0 a 1,5 g/kg/dia de peso ajustado na perda de peso, com mínimo de 60 g/dia [5]; ≥ 1,2 g/kg (peso ajustado), 1,6 g/kg com treinamento estruturado ou déficit energético alto e 1,2 a 1,5 g/kg em idosos [2]</td>
+          <td data-label="Observações e ressalvas">As metas variam de 1,0 a 2,0 g/kg/dia conforme o peso de referência (real, ajustado ou alvo) e o objetivo [2,4,9,12,14]. Na DRC G3 a G5 não dialítica, cerca de 0,8 g/kg/dia, com avaliação do nefrologista [2]. Proteína isolada não basta sem treinamento resistido [10]</td>
+          <td data-label="Tópico">3.4 e 4.1</td>
+        </tr>
+        <tr data-grupo="proteina">
+          <th scope="row" data-label="Componente">Proteína (distribuição e fonte)</th>
+          <td data-label="Recomendação descrita">Três a quatro refeições com 0,3 a 0,4 g/kg (cerca de 2,5 a 3,0 g de leucina); concentrar na primeira refeição; iniciar cada refeição pela proteína [2,5,10]</td>
+          <td data-label="Observações e ressalvas">Priorizar proteínas de alta qualidade; fontes líquidas ou semissólidas na titulação [10]; suplementos orais quando o apetite estiver reduzido [9,14]</td>
+          <td data-label="Tópico">3.3 e 3.4</td>
+        </tr>
+        <tr data-grupo="carboidratos">
+          <th scope="row" data-label="Componente">Carboidratos</th>
+          <td data-label="Recomendação descrita">Sem meta numérica; priorizar grãos integrais e alimentos minimamente processados e reduzir carboidratos refinados e bebidas açucaradas [8]</td>
+          <td data-label="Observações e ressalvas">Restrição moderada (&lt; 130 g/dia) pode auxiliar a glicemia no DM2, mas reduz a fibra e aumenta o risco de constipação [21]. Monitorar para evitar cetose, sobretudo em pessoas com diabetes [1]. Na náusea, preferir carboidratos de fácil digestão [8,21]</td>
+          <td data-label="Tópico">4.1</td>
+        </tr>
+        <tr data-grupo="lipidios">
+          <th scope="row" data-label="Componente">Lipídios</th>
+          <td data-label="Recomendação descrita">Sem meta numérica; evitar alimentos gordurosos durante a náusea [2] e preferir gorduras líquidas insaturadas [5]</td>
+          <td data-label="Observações e ressalvas">A gordura retarda o esvaziamento gástrico e piora náusea e plenitude; evitar frituras [8,21]</td>
+          <td data-label="Tópico">4.1 e 5.1</td>
+        </tr>
+        <tr data-grupo="fibras">
+          <th scope="row" data-label="Componente">Fibras</th>
+          <td data-label="Recomendação descrita">≥ 25 g/dia (cerca de 12,6 g/1.000 kcal), com aumento gradual e líquidos adequados [5]</td>
+          <td data-label="Observações e ressalvas">A ingestão habitual é baixa (7,2 a 14,5 g/dia) [1,7]; a meta é difícil com &lt; 1.500 kcal/dia ou &lt; 130 g de carboidratos/dia [5,21]. Psilio titulado se a constipação persistir [5]</td>
+          <td data-label="Tópico">4.3</td>
+        </tr>
+        <tr data-grupo="padrao">
+          <th scope="row" data-label="Componente">Padrão alimentar</th>
+          <td data-label="Recomendação descrita">Priorizar a densidade de nutrientes: frutas, vegetais, grãos integrais, leguminosas, proteínas magras, castanhas, sementes e óleos vegetais; reduzir ultraprocessados, carnes vermelhas e processadas [8]</td>
+          <td data-label="Observações e ressalvas">Refeições porcionadas em intervalos regulares [8]. Padrão mediterrâneo compatível, com variante hiperproteica possível [21]. Cetogênico e jejum intermitente exigem monitoramento [8]. Quem faz uma ou duas refeições pequenas precisa de aconselhamento explícito [18]</td>
+          <td data-label="Tópico">4.1</td>
+        </tr>
+        <tr data-grupo="hidratacao">
+          <th scope="row" data-label="Componente">Hidratação</th>
+          <td data-label="Recomendação descrita">2,0 a 2,5 L/dia de líquidos, priorizando a água [5]</td>
+          <td data-label="Observações e ressalvas">Ajustar para calor e atividade física intensa e individualizar na restrição hídrica (insuficiência cardíaca, DRC); evitar cafeína e álcool [5]</td>
+          <td data-label="Tópico">4.2</td>
+        </tr>
+        <tr data-grupo="micronutrientes">
+          <th scope="row" data-label="Componente">Micronutrientes</th>
+          <td data-label="Recomendação descrita">Monitoramento e suplementação individualizados, por exames, sintomas e risco [2,14]</td>
+          <td data-label="Observações e ressalvas">Ver os quadros de monitoramento e de suplementos nos tópicos 4.1 e 4.4 [2,14]</td>
+          <td data-label="Tópico">4.1 e 4.4</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <p class="qs-fonte">Fonte: elaboração própria, a partir de [1,2,4,5,7,8,9,10,12,14,18,21].</p>
+</section>
+</main>
 
 <footer class="foot" id="foot"></footer>
 

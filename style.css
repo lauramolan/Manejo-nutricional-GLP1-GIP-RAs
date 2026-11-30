@@ -681,3 +681,63 @@ body { background: var(--paper); }
 .scene.is-bound .rec2-fill { fill: var(--paper); }
 .scene.is-bound .rec2-line { stroke: var(--mauve-3); stroke-width: 2; }
 .rec2-line { transition: stroke .8s ease, stroke-width .8s ease; }
+
+/* Quadro-síntese (tabela responsiva) */
+.quadro-intro { margin: 0 0 1.2rem; color: var(--ink-2, #4a4a4a); }
+
+.quadro-wrap {
+  overflow-x: auto;
+  border: 1px solid var(--line, #e5e2da);
+  border-radius: 12px;
+  background: #fff;
+}
+
+.quadro-tabela {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.95rem;
+  line-height: 1.45;
+  min-width: 640px;
+}
+
+.quadro-tabela thead th {
+  background: #663f46;        /* cor da marca (mesma do destaque) */
+  color: #f4fbf7;
+  text-align: left;
+  padding: 0.85rem 1rem;
+  font-weight: 600;
+  font-size: 0.9rem;
+  letter-spacing: 0.01em;
+}
+
+.quadro-tabela tbody th,
+.quadro-tabela tbody td {
+  padding: 0.8rem 1rem;
+  vertical-align: top;
+  border-top: 1px solid var(--line, #e5e2da);
+}
+
+.quadro-tabela tbody th {
+  text-align: left;
+  font-weight: 600;
+  color: #3c362a;
+  background: #faf8f4;
+  white-space: nowrap;
+}
+
+.quadro-tabela tbody tr:nth-child(even) td { background: #fcfbf8; }
+
+.quadro-fonte {
+  margin: 0.75rem 0 0;
+  font-size: 0.82rem;
+  color: var(--ink-3, #6b6b6b);
+  font-style: italic;
+}
+
+/* Em telas estreitas, rolagem horizontal em vez de quebrar colunas */
+@media (max-width: 720px) {
+  .quadro-tabela { min-width: 560px; font-size: 0.9rem; }
+  .quadro-tabela thead th,
+  .quadro-tabela tbody th,
+  .quadro-tabela tbody td { padding: 0.7rem 0.75rem; }
+}
