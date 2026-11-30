@@ -1,10 +1,5 @@
 /* =====================================================================
-   CONTEÚDO DO SITE  ·  É AQUI QUE VOCÊ EDITA
-   ---------------------------------------------------------------------
-   Regra do projeto: só entram dados que constam das fontes aprovadas
-   (planilha de extração). Campos vazios aparecem como "a preencher"
-   enquanto `modoRascunho` for true; com `modoRascunho: false` os blocos
-   vazios simplesmente desaparecem da página.
+   CONTEÚDO DO SITE 
    ===================================================================== */
 
 (function () {
@@ -226,11 +221,12 @@
       chaves: chaves || "",
       ver: ver || [],
       refs: refs || [],
-      pontos: [],        // ["frase curta com um achado (fonte)", ...]
-      corpo: [],         // [{ titulo: "...", paragrafos: ["...", "..."] }]
-      lacunas: [],       // ["...", ...]
-      divergencias: [],  // ["...", ...]
-      figura: null       // { svg: "<svg…>" ou src: "img/arquivo.png", alt, legenda, fonte }
+      pontos: [],
+      corpo: [],
+      lacunas: [],
+      divergencias: [],
+      figura: null,
+      quadro: null,
     };
   }
 
@@ -335,6 +331,30 @@ secoes[3].figura = {
   legenda: "Terapia nutricional em usuários de GLP1/GIP-RA. A roda integra os cinco pilares do suporte nutricional: macro e micronutrientes, hidratação, suplementação terapêutica, fibras e outros cuidados (sono, estresse, aconselhamento e reavaliações).",
   fonte: "elaboração própria com base em Al-Najim et al. (2025), Arslan (2026), Dias et al. (2025), Dobbie et al. (2026), Korus et al. (2025), McGuane et al. (2026), Memel et al. (2025), Mozaffarian et al. (2025), Pardali et al. (2026), Santic et al. (2026), Sibal et al. (2025), Simancas-Racines et al. (2026) e Zambrano-Villacres et al. (2026)."
 };
+
+secoes[3].quadro = {
+  id: "quadro-sintese",
+  titulo: "Quadro-síntese - Terapia nutricional em usuários de GLP1/GIP-RAs",
+  intro: "Resumo dos componentes da terapia nutricional e das recomendações reunidas nesta seção.",
+  colunas: ["Componente", "Recomendação"],
+  linhas: [
+    ["Energia",
+      "Piso energético individualizado: cerca de 1.200 kcal/dia (mulheres) e 1.500 kcal/dia (homens). Ajustar por idade, medidas antropométricas, nível de atividade física, velocidade de perda de peso e comorbidades. Déficit energético demasiado elevado indica risco de deficiência de micronutrientes e justifica considerar suplementação."],
+    ["Proteína",
+      "1,0 a 1,5 g/kg/dia de peso ajustado na perda de peso (mínimo de 60 g/dia); 1,6 g/kg/dia com treinamento estruturado ou déficit energético alto; 1,2 a 1,5 g/kg/dia em idosos. Realizar de 3 a 4 refeições com 0,3 a 0,4 g/kg; concentrar na primeira refeição; iniciar cada refeição pela proteína. Priorizar proteínas de alta qualidade e considerar suplementação oral quando apetite estiver muito reduzido."],
+    ["Carboidratos",
+      "Sem meta numérica; priorizar grãos integrais e alimentos minimamente processados e reduzir carboidratos refinados e bebidas açucaradas. Restrição moderada (< 130 g/dia) pode auxiliar nos níveis glicêmicos, mas reduz a fibra e aumenta o risco de constipação. Monitorar para evitar cetose, sobretudo em pessoas com diabetes."],
+    ["Lipídios",
+      "Sem meta numérica; evitar alimentos gordurosos durante náusea e preferir gorduras líquidas insaturadas; evitar frituras. Consumo elevado de gordura retarda o esvaziamento gástrico e piora náusea e plenitude."],
+    ["Fibras",
+      "≥ 25 g/dia (cerca de 12,6 g/1.000 kcal), com aumento gradual e líquidos adequados. Se constipação persistente, considerar prescrição de psyllium titulado."],
+    ["Hidratação",
+      "2,0 a 2,5 L/dia de líquidos, priorizando a água; evitar bebidas açucaradas, gaseificadas e alcóolicas."],
+    ["Padrão alimentar",
+      "Priorizar a densidade de nutrientes: frutas, vegetais, grãos integrais, leguminosas, proteínas magras, castanhas, sementes e óleos vegetais; reduzir ultraprocessados, carnes vermelhas e processadas."]
+  ],
+  fonte: "elaboração própria, a partir de [1,2,4,5,7,8,9,10,12,14,18,21]."
+  };
 
 secoes[4].figura = {
   src: "Imagens/Imagem Seção 5.png",
@@ -478,8 +498,490 @@ secoes[0].itens[5].lacunas = [
 secoes[0].itens[5].divergencias = [];
 
 /* ============================================================
-   CONTEÚDO DA SEÇÃO 2 — AGONISTAS DE GLP-1 E GIP
+   SEÇÃO 2 — AVALIAÇÃO E MONITORAMENTO NUTRICIONAL
    ============================================================ */
 
-  window.SITE = { config: config, secoes: secoes, referencias: referencias };
+/* ---------- 2.1 Antropometria e composição corporal ---------- */
+secoes[1].itens[0].corpo = [
+  {
+    paragrafos: [
+      "O acompanhamento deve incluir, além de peso corporal, IMC e circunferência da cintura (CC), a evolução do peso, a ingestão proteica, a variedade da dieta, os sintomas gastrointestinais, a atividade física, a força ou mobilidade, as comorbidades, a função renal e as deficiências nutricionais prévias. Medidas de composição corporal ajudam a reconhecer baixa massa magra ou obesidade sarcopênica [14]. O consenso de especialistas inclui a adiposidade central e a função muscular junto ao IMC, mas ressalva que acompanhar a composição corporal não é necessário para todos: BIA ou DXA ficariam como ferramentas de escalonamento. Como meta pragmática, propõe uma relação de cerca de 3:1 entre perda de gordura e de massa livre de gordura (a cada 4 kg perdidos, ao menos 3 kg de gordura e no máximo 1 kg de massa livre de gordura), com evidência limitada [5].",
+      "Quanto ao método, a BIA é uma opção pragmática, de baixo custo e adequada a medidas repetidas; a pletismografia por deslocamento de ar pode ser alternativa para usuários de marca-passo ou desfibrilador implantado; a DXA é o padrão-ouro, porém mais cara e realizada, em geral, a cada um ou dois anos, intervalo que pode retardar a identificação da perda muscular. Nenhum desses métodos mede a qualidade ou a função do músculo, e, entre os testes de força, a preensão manual é menos sensível a mudanças [10]. A BIA é considerada a melhor ferramenta de acompanhamento longitudinal de menor ônus, mas a evidência direta com esses fármacos é majoritariamente observacional, e os resultados devem ser lidos como tendências em condições comparáveis, pois hidratação, aparelho e equações alteram a estimativa. A DXA fica reservada para situações em que a massa magra regional ou a densidade mineral óssea mudariam a conduta (idosos, mulheres na pós-menopausa, risco de fratura, suspeita de obesidade sarcopênica ou queda funcional sem explicação); ressonância magnética e tomografia ficam para pesquisa ou casos selecionados [14]. Na falta de DXA, equações antropométricas validadas ou a BIA podem estimar a massa magra, com menor confiabilidade quando o IMC ultrapassa 35 kg/m² [8].",
+      "Para a periodicidade, propõe-se avaliação basal com DXA, se disponível, repetida entre 6 e 12 meses (ou antes, diante de declínio muscular importante), ou BIA inicial e, quando necessário, a cada 4 a 8 semanas, somada à força de preensão e a uma bateria curta de desempenho físico ou velocidade de marcha, com DXA anual, se viável. Diante de queda repetida da massa magra, da preensão ou do desempenho, deve-se revisar a ingestão de proteína, a distribuição das refeições, o exercício, a energia e as barreiras de tolerância [2]. A redução da massa livre de gordura ou do ângulo de fase pede reavaliação nutricional e funcional, e não o rótulo automático de sarcopenia [14]."
+    ]
+  }
+];
+secoes[1].itens[0].pontos = [
+  "Combinar uma medida de composição corporal com uma medida funcional [2,5,14].",
+  "A BIA é a opção mais pragmática para o seguimento; a DXA fica reservada a situações em que mudaria a conduta [10,14].",
+  "Manter o mesmo método, com os mesmos instrumentos e sob condições semelhantes, é mais importante que escolher um método único e ideal [8,14]."
+];
+secoes[1].itens[0].lacunas = [
+  "Apenas 22 de 46 estudos sobre massa magra usaram DXA, o que dificulta a comparação de resultados [8].",
+  "Os intervalos de reavaliação são opinião de especialistas, sem ensaio que os compare [8]."
+];
+secoes[1].itens[0].divergencias = [];
+
+/* ---------- 2.2 Consumo alimentar ---------- */
+secoes[1].itens[1].corpo = [
+  {
+    paragrafos: [
+      "O consumo alimentar é o ponto em que o efeito farmacológico sobre o apetite se traduz em risco nutricional. A ingestão habitual, o padrão de refeições, as aversões, as intolerâncias e o histórico gastrointestinal devem ser levantados antes do início do tratamento, para que a equipe tenha uma linha de base. Sem essa referência, a redução do apetite pode ser confundida com intercorrência clínica ou, ao contrário, uma ingestão insuficiente pode passar despercebida [21].",
+      "Os dados quantitativos indicam redução expressiva e heterogênea. Em uma síntese, as reduções médias agrupadas foram de cerca de 17% para proteínas, 22,7% para lipídios e 12,2% para carboidratos, e a ingestão energética diária foi 524,6 kcal menor que a do placebo [8]. O consenso de especialistas refere diminuição de aproximadamente 300 kcal/dia, valor bem inferior ao anterior [5], e outra revisão cita faixa de 16% a 39% [3]. A magnitude do efeito depende, portanto, da população, do fármaco, da dose e do desenho dos estudos.",
+      "A qualidade da dieta parece se alterar junto com a quantidade. Em uma coorte de usuários, a ingestão média foi de 753 kcal/dia, com 33,4 g de proteína e 7,2 g de fibras, com oscilação entre dias úteis e fins de semana [7]. Observa-se piora do padrão alimentar, com índices de qualidade mais baixos e menor aporte de micronutrientes, o que acompanha a redução do volume total [7]. A restrição não incide de forma uniforme: alimentos ricos em gordura e açúcar tendem a ser rejeitados, mas o mesmo ocorre com carnes e outros alimentos proteicos, de maior saciedade e mastigação mais demorada [11]. Na prática, o nutricionista deve acompanhar a ingestão longitudinalmente e de maneira individualizada."
+    ]
+  }
+];
+secoes[1].itens[1].pontos = [
+  "Levantar o consumo habitual antes do início do tratamento, para ter linha de base [21].",
+  "A redução da ingestão é expressiva e heterogênea (cerca de 300 a 525 kcal/dia, ou 16% a 39%) [3,5,8].",
+  "A restrição pode atingir também fontes proteicas, e não apenas alimentos ricos em gordura e açúcar [11]."
+];
+secoes[1].itens[1].lacunas = [
+  "Faltam estudos com amostras maiores e homogêneas para um acompanhamento mais seguro do consumo alimentar [3,5,7,8]."
+];
+secoes[1].itens[1].divergencias = [];
+
+/* ---------- 2.3 Ingestão proteica ---------- */
+secoes[1].itens[2].corpo = [
+  {
+    paragrafos: [
+      "A redução da ingestão energética total coloca o usuário em risco de não atingir as metas de proteína. Em diferentes estudos, 43% dos usuários alcançaram 1,2 g/kg de proteína [14], menos de 10% atingiram a meta [7] e 58% ficaram abaixo do recomendado [19]. Esses dados divergem consideravelmente pelos critérios de cada fonte: o peso de referência variou entre peso atual, ajustado ou alvo, e, em valores absolutos, as metas proteicas podem ser discrepantes entre si.",
+      "Por essa razão, a avaliação deve definir um peso de referência e registrar a ingestão absoluta em gramas por dia e por refeição, e não apenas em gramas por quilograma de peso atual, já que a ingestão tende a se concentrar no jantar [2,21]."
+    ]
+  }
+];
+secoes[1].itens[2].pontos = [
+  "O déficit proteico é frequente, mas sua magnitude varia conforme o critério usado [7,14,19].",
+  "Definir o peso de referência (atual, ajustado ou alvo) e registrar g/dia e g/refeição [2,21]."
+];
+secoes[1].itens[2].lacunas = [
+  "Faltam estudos que padronizem a avaliação do consumo proteico e dietético."
+];
+secoes[1].itens[2].divergencias = [];
+
+/* ---------- 2.4 Hidratação ---------- */
+secoes[1].itens[3].corpo = [
+  {
+    paragrafos: [
+      "A hidratação também merece atenção, pois a desidratação é um dos riscos nutricionais do tratamento [1]. Dois fatores se somam: a redução da sede e do apetite [1,5] e a perda de líquidos por êmese e diarreia [5,10]. Como referência prática, sugere-se o consumo de 2 a 2,5 litros de líquidos por dia, de maneira distribuída [5].",
+      "O acompanhamento da hidratação deve fazer parte da rotina de avaliação: em uma amostra de 461.382 usuários, a depleção de volume subiu de 1,8% para 3,5% após o início do tratamento. Em termos absolutos é uma frequência baixa, porém quase dobrou, o que sustenta a importância de seu monitoramento [19]."
+    ]
+  }
+];
+secoes[1].itens[3].pontos = [
+  "Sede e apetite reduzidos, vômitos e diarreia aumentam o risco de desidratação [1,5,10].",
+  "Referência prática: 2 a 2,5 L de líquidos por dia, distribuídos ao longo do dia [5]."
+];
+secoes[1].itens[3].lacunas = [];
+secoes[1].itens[3].divergencias = [];
+
+/* ---------- 2.5 Sinais e sintomas colaterais ---------- */
+secoes[1].itens[4].corpo = [
+  {
+    paragrafos: [
+      "Os sintomas gastrointestinais são os eventos adversos mais frequentes e o principal elo entre o fármaco e a ingestão inadequada. As estimativas de prevalência variam conforme a fonte e o desenho do estudo, o que reflete diferenças de definição, dose e tempo de seguimento. Náusea, vômito, diarreia, constipação, plenitude, refluxo e eructação são os mais descritos, em geral de intensidade leve a moderada e concentrados no início e nos aumentos de dose [8,10].",
+      "Idade avançada, uso de medicações como a metformina, sexo feminino, gastroparesia preexistente ou íleo paralítico associam-se a pior tolerância [13]. Isso justifica a avaliação prévia do histórico gastrointestinal basal (constipação, refluxo, síndrome do intestino irritável), de costumes alimentares (comer rápido, fazer grandes refeições noturnas, consumir muita gordura) e de sinais de alarme (vômitos persistentes, dor abdominal grave, distensão progressiva, desidratação, incapacidade de manter a ingestão), situações em que o encaminhamento médico precede qualquer ajuste dietético [21].",
+      "A comparação entre fármacos é divergente: há relato de sintomas em cerca de 75% dos usuários de semaglutida contra 30% a 40% dos de tirzepatida [8], enquanto outras fontes apresentam risco relativo mais alto para a tirzepatida [6,12]. A discordância impede afirmar que um fármaco é mais bem tolerado que o outro; dose, velocidade de titulação e definição do evento provavelmente explicam a diferença. A queda de cabelo merece registro como possível sinal de déficit nutricional associado à perda de peso rápida e à deficiência de ferro, zinco, folato ou proteína, embora as fontes não estabeleçam causalidade específica com o fármaco [5]. O acompanhamento deve incluir frequência, intensidade e relação dos sintomas com as refeições e com os dias após a aplicação."
+    ]
+  }
+];
+secoes[1].itens[4].pontos = [
+  "Identificar previamente fatores de risco e sinais de alarme [13,21].",
+  "Registrar frequência, intensidade e relação dos sintomas com as refeições e com os dias após a aplicação.",
+  "Sinais de alarme exigem encaminhamento médico antes de qualquer ajuste dietético [21]."
+];
+secoes[1].itens[4].lacunas = [
+  "A queda de cabelo não tem causalidade estabelecida com o fármaco [5]."
+];
+secoes[1].itens[4].divergencias = [
+  "Não é possível afirmar qual fármaco é mais bem tolerado: as fontes divergem [6,8,12]."
+];
+
+/* ---------- 2.6 Risco de inadequações nutricionais ---------- */
+secoes[1].itens[5].corpo = [
+  {
+    paragrafos: [
+      "O risco de inadequações decorre da combinação entre menor volume e variedade alimentar e o estado nutricional inicial: na obesidade, o excesso de adiposidade costuma coexistir com carências de micronutrientes, por baixa qualidade da dieta, metabolismo alterado e polifarmácia [5]. A obesidade, por si, associa-se a níveis subótimos de vitamina D e ferro, com déficits variáveis de folato, vitamina B12 e zinco; o fármaco não está estabelecido como causa independente, mas pode ampliar o risco em usuários suscetíveis [2]. Estudos transversais pequenos apontam consumo abaixo das recomendações para fibra, cálcio, ferro, magnésio, potássio, colina e vitaminas A, C, D e E [1,8,11,17], com fibra média de 14,5 g/dia (cerca da metade do recomendado) e vitamina D de apenas 4 µg/dia [1].",
+      "A fonte quantitativa de maior peso é uma coorte retrospectiva com cerca de 461.382 adultos (aproximadamente 80% com DM2), dos quais 90% não tiveram contato com nutricionista antes do início. Deficiências nutricionais foram registradas em 12,7% aos 6 meses e 22,4% em 1 ano; a vitamina D foi a mais comum (7,5% e 13,6%), seguida de anemia ferropriva (2,1% e 4%) e vitaminas do complexo B (1,5% e 2,6%), com limitações por falta de dados dietéticos, de suplementos, de atividade física e de composição corporal [8,17,19]. Estudos mecanísticos menores sugerem plausibilidade biológica para o ferro: a semaglutida reduziu de modo acentuado a absorção intestinal do mineral (pico sérico de cerca de 7 a 10 µg/dL contra 28 a 35 µg/dL em não usuários de incretinomiméticos), provavelmente pelo retardo do esvaziamento e pela alteração da motilidade gástrica [19]. Relatos de vômitos prolongados ou ingestão muito baixa motivam atenção precoce à tiamina, pelo risco de sequelas neurológicas rápidas, como a encefalopatia de Wernicke [2,5,14].",
+      "Quanto aos limiares energéticos, alguns usuários chegam a ingerir menos de 800 kcal/dia no início do tratamento [8], e propõem-se pisos de cerca de 1.200 kcal/dia para muitas mulheres e 1.500 kcal/dia para muitos homens, o que dá base para considerar a ingestão absoluta ao avaliar o risco [2]. Como os instrumentos convencionais de triagem dependem de IMC ou de perda de peso involuntária e o Global Leadership Initiative on Malnutrition (GLIM) tem aplicabilidade restrita, a Patient-Generated Subjective Global Assessment Short Form (PG-SGA SF) pode ser preferível, embora não exista ferramenta validada específica para usuários desses fármacos [5]. Também são sugeridos checklists breves, como Rapid Eating Assessment for Participants Short Version (REAP-S), adesão à dieta mediterrânea, consumo proteico, hábito intestinal, sintomas gastrointestinais, hidratação e Sick, Control, One Stone, Fat, Food (SCOFF), quando indicado, para triagem, aconselhamento e acompanhamento, e não como critério de elegibilidade [21].",
+      "Quadro 2 – Exames laboratoriais ou instrumentos de triagem propostos na literatura\nExames laboratoriais ou instrumentos propostos | Observações dos autores\nPrincipais: ferro, vitaminas D e B12; conforme o contexto: cálcio, magnésio, zinco, tiamina, folato e potássio | Foco em pacientes de maior risco; avaliação basal e reavaliação no primeiro ano; cuidado na interpretação\nFerritina, saturação de transferrina, vitaminas D e B12, folato, tiamina, cálcio, controle glicêmico e função renal | Auxiliam a diferenciar remodelação tecidual favorável de adaptação nutricionalmente pobre; guiar-se por grupos prioritários\nHemograma, ferritina, ferro, vitaminas D e B12, folato, cálcio, painel metabólico, albumina, magnésio e testes funcionais | Monitorização basal e longitudinal para avaliar o impacto nutricional\nHemograma, ferritina, vitaminas D e B12, tiamina, folato, cálcio, magnésio, zinco, albumina ou pré-albumina, com avaliação nutricional | Abordagem individualizada por risco; triagem na fase de perda rápida, painel mais amplo aos 6 meses e avaliação anual\nExames: hemograma, ferritina, ferro, vitaminas D e B12, folato, cálcio, paratormônio, magnésio e albumina; triagem: PG-SGA SF | Monitoramento laboratorial deve ser direcionado; o GLIM tem aplicabilidade limitada e ainda não há ferramenta validada específica\nExames: vitaminas D e B12, ferro, folato, cálcio, magnésio e eletrólitos; triagem: ferramentas e checklists rápidos | Usar como triagem, aconselhamento e monitoramento nutricional, não como critérios de elegibilidade\nFonte: elaboração própria, a partir de [5,8,14,18,19,21].",
+      "Uma abordagem individualizada e baseada em risco parece mais adequada que a triagem universal. Os grupos prioritários são idosos, pessoas após cirurgia bariátrica, com doenças gastrointestinais ou deficiências prévias, com dieta de baixa qualidade, com perda de peso rápida e com náuseas ou vômitos prolongados [18,19]. A interpretação dos exames exige cuidado durante a perda de peso: a ferritina é um reagente de fase aguda e pode estar dentro da referência enquanto mascara depleção de ferro na inflamação crônica da obesidade, e a vitamina B12 sérica tem sensibilidade limitada em sua faixa limítrofe [18]."
+    ]
+  }
+];
+secoes[1].itens[5].pontos = [
+  "A obesidade já pode coexistir com carências de micronutrientes antes do tratamento [2,5].",
+  "Em uma grande coorte, deficiências nutricionais foram registradas em 12,7% aos 6 meses e em 22,4% em 1 ano, sobretudo de vitamina D [8,17,19].",
+  "Preferir abordagem individualizada por risco; priorizar idosos, pós-bariátrica, doenças gastrointestinais, perda rápida de peso e vômitos prolongados [18,19].",
+  "Atenção precoce à tiamina em vômitos prolongados ou ingestão muito baixa [2,5,14]."
+];
+secoes[1].itens[5].lacunas = [
+  "A base de dados é observacional e de opinião de especialistas: não há ECR que ligue diretamente os incretinomiméticos à desnutrição proteico-energética [5].",
+  "Não há ferramenta de triagem validada para usuários desses fármacos [5]."
+];
+secoes[1].itens[5].divergencias = [];
+
+/* ---------- 2.7 Prática de exercícios físicos ---------- */
+secoes[1].itens[6].corpo = [
+  {
+    paragrafos: [
+      "A atividade física integra a avaliação nutricional porque determina, em parte, o destino da energia e da proteína ingeridas. Na avaliação basal, inclui-se o histórico de atividade física, a força de preensão e um teste funcional, como a Short Physical Performance Battery (SPPB) ou a velocidade de marcha [2], além de força ou mobilidade [14]. Para idosos e pessoas de alto risco (baixa massa ou função muscular, pré-fragilidade ou fragilidade, sarcopenia ou desnutrição prévias, perda rápida de peso ou preocupações funcionais persistentes), sugere-se avaliar em conjunto o peso, a CC e a função (força de preensão ajustada e/ou teste de sentar e levantar cinco vezes), com pergunta breve sobre fraqueza ou dificuldade nas atividades diárias e avaliação adicional diante de declínio [5].",
+      "As recomendações de duração e frequência variam entre as fontes. O consenso de especialistas cita 150 a 300 minutos semanais de atividade aeróbica moderada (ou 75 a 150 minutos de vigorosa), mais fortalecimento muscular em ao menos dois dias por semana, como objetivos de longo prazo e com progressão gradual [5]. Outra proposta é de duas a três sessões semanais de treinamento resistido com grandes grupos musculares para a maioria dos adultos [2]. Há ainda a ponderação de que essas metas podem não ser viáveis para muitos pacientes e de que os \"exercise snacks\" (períodos curtos de exercício) melhoram a aptidão e são mais acessíveis a quem é pouco ativo [9]. A conclusão prática é que a avaliação deve ser individualizada e identificar o nível atual de atividade física, as comorbidades cardiovasculares, pulmonares e articulares e a fragilidade [9]. O papel do exercício na preservação da massa muscular é detalhado no tópico 3.5."
+    ]
+  }
+];
+secoes[1].itens[6].pontos = [
+  "Avaliar histórico de atividade física, força de preensão e um teste funcional (SPPB ou velocidade de marcha) [2].",
+  "Em idosos e pessoas de alto risco, incluir avaliação funcional simples e pergunta sobre fraqueza [5].",
+  "Individualizar a avaliação: nível atual, comorbidades e fragilidade [9]."
+];
+secoes[1].itens[6].lacunas = [
+  "Não há ensaio que avalie qual é a prescrição ideal de exercício para usuários desses fármacos [2,5,9]."
+];
+secoes[1].itens[6].divergencias = [];
+
+/* ============================================================
+   CONTEÚDO DA SEÇÃO 3 — COMPOSIÇÃO CORPORAL E MASSA MUSCULAR
+   ============================================================ */
+
+/* ---------- 3.1 Alterações da composição corporal durante o tratamento ---------- */
+secoes[2].itens[0].corpo = [
+  {
+    paragrafos: [
+      "Durante o tratamento, as medidas antropométricas melhoram de forma consistente: há redução significativa de peso corporal, IMC e CC aos 3, 6 e 12 meses, com perdas ponderais de aproximadamente 9%, 5% e 4%, respectivamente. A atenuação ao longo do tempo pode ser explicada pela maior dificuldade de adesão e por respostas fisiológicas adaptativas. Aos 3 meses, a redução média de peso foi de 8,3% com semaglutida, 8,8% com tirzepatida e 7% com liraglutida, com média global de 8,5% [16].",
+      "O percentual de massa magra pode aumentar mesmo durante a perda de peso intensa. Em estudos com DXA, a tirzepatida apresentou cerca de três quartos da perda de peso como massa adiposa e aproximadamente um quarto como massa magra, com força de preensão estável [2,16]. A semaglutida mostra padrão semelhante nas formas oral e subcutânea: em 24 semanas, a massa magra diminuiu 0,7 kg e 1,7 kg, respectivamente, frente a reduções de massa adiposa de 8,0 e 8,5 kg. Nenhum fármaco preservou a massa magra de modo consistentemente melhor que os demais, embora a liraglutida tenha se associado à redução mais acentuada em um estudo de longo prazo [2,16].",
+      "Desfechos funcionais frequentemente importam mais que a composição corporal isolada: uma queda modesta de massa magra pode coexistir com melhora da força de preensão ou do desempenho físico. A redução da massa magra por DXA ou da massa livre de gordura por BIA não deve ser interpretada como sarcopenia sem contexto funcional [14]. Reduções do volume muscular podem ser compatíveis com a magnitude da perda de peso e coexistir com melhora adaptativa da qualidade muscular; além disso, massa magra não equivale a músculo esquelético, pois inclui órgãos, água corporal e outros compartimentos [2]."
+    ]
+  }
+];
+
+secoes[2].itens[0].pontos = [
+  "A redução de peso é maior nos primeiros 3 meses (cerca de 9%) e se atenua aos 6 e 12 meses [16].",
+  "Em geral, cerca de três quartos da perda são de massa adiposa e um quarto de massa magra [2,16].",
+  "Interpretar a massa magra junto com desfechos funcionais, e não de forma isolada [2,14]."
+];
+secoes[2].itens[0].lacunas = [];
+secoes[2].itens[0].divergencias = [];
+
+/* ---------- 3.2 Perda de massa muscular ---------- */
+secoes[2].itens[1].corpo = [
+  {
+    paragrafos: [
+"A perda de massa muscular durante a redução de peso é bem documentada e integra a perda de massa magra, que inclui o músculo esquelético [3]. Com os incretinomiméticos, a preocupação central é a proporção do músculo na perda ponderal e se ela traz alterações clínicas ao usuário. Perdas de peso rápidas e de grande magnitude, seja com agonistas, cirurgia bariátrica ou dietas de muito baixa caloria, costumam reduzir massa gorda, massa magra e densidade óssea [10]. Os valores variam amplamente entre as revisões (Quadro 3). Como a massa magra inclui órgãos e água corporal e não equivale a músculo esquelético [2], os percentuais do quadro devem ser lidos como indicadores indiretos de perda de massa muscular.",
+      "Quadro 3 – Proporção da perda de peso atribuída à massa magra ou muscular, por contexto\nPercentual da perda de peso | Contexto\n11% a 50% de massa magra | Redução de peso em geral\nAté 25% a 30% de massa muscular | Redução de peso em geral\nCerca de 24% a 30% de massa magra | Obesidade sarcopênica\nCerca de 20% a 40% de massa livre de gordura | Terapia com agonistas de GLP-1R\n0% a 60% de massa muscular | Terapia com agonistas de GLP-1R\nCerca de 20% da massa muscular (10% a 15% em mulheres; 20% a 25% em homens) | Terapia com agonistas de GLP-1R\nMenos de 20% de massa muscular; 40% a 60% de massa magra | Terapia com agonistas de GLP-1R\nCerca de 45% e 25,7% de massa magra | Terapia com semaglutida e tirzepatida, respectivamente\nFonte: elaboração própria, a partir de [1,2,3,4,5,7,8,10,14,21].",
+      "Preservar a função do músculo esquelético, incluindo força e capacidade metabólica, é uma meta terapêutica crítica para os desfechos de longo prazo. Embora a perda de massa magra pareça menos pronunciada que a de massa adiposa, a significância clínica de reduções musculares, mesmo modestas, permanece incerta, em especial em idosos e pessoas com risco de sarcopenia. O tecido magro tem maior taxa metabólica que o adiposo, o que torna sua preservação relevante para a saúde metabólica, a função física e a manutenção do peso [16]. Uma revisão sistemática de ECRs relatou reduções pequenas de massa magra, em geral proporcionais à perda de peso total [12]. Ainda assim, a função muscular e os desfechos de longo prazo não são avaliados de modo consistente nos ensaios, e os grupos de maior risco precisam de maior exploração. Destaca-se a obesidade sarcopênica (adiposidade excessiva com menor massa e função muscular) como agravante das limitações físicas e dos desfechos adversos em idosos e pré-frágeis [5].",
+      "Os mecanismos da redução de massa muscular são compartilhados: supressão do apetite e consequente déficit energético sustentado, menor ingestão proteica, saciedade precoce, esvaziamento gástrico lentificado, náusea, vômito, constipação, mudanças no paladar e nas preferências alimentares e menor carga mecânica, quando a perda de peso ocorre sem exercício resistido que sinalize a retenção musculoesquelética. Parte da remodelação pode ser adaptativa, com redução de gordura ectópica, de lipídio intramuscular, de inflamação e de estoques de fluido e glicogênio [14]. A distinção entre perda muscular adaptativa e maladaptativa é essencial para compreender a qualidade, e não só a quantidade, da perda de peso [16]. A proteína estimula a síntese proteica muscular ao fornecer sinalização anabólica e precursores de aminoácidos [4]; já a restrição calórica intensa, com ingestão proteica abaixo do recomendado e sem atividade física adequada, pode exacerbar a perda muscular [7].",
+      "O grau da redução é influenciado pela gravidade do déficit calórico, pela rapidez da perda ponderal, pela ingestão proteica inadequada, pela idade avançada, pela perimenopausa ou menopausa, pela baixa testosterona, pelo sedentarismo e pela ausência de exercício resistido. Entre as consequências da depleção de massa muscular e óssea estão incapacidade ou deficiência física, quedas, fraturas, complicações cirúrgicas, redução da qualidade de vida e menor sobrevida [10]. A perda de massa magra pode ser maior com incretinomiméticos do que com dieta isolada e semelhante à da cirurgia metabólico-bariátrica, mas ECRs não estabeleceram que seja danosa em nível populacional; o significado para força, função e saúde óssea permanece incerto e possivelmente mais relevante em idosos, em pessoas com baixa massa e função muscular e em pré-fragilidade ou fragilidade [5]."
+    ]
+  }
+];
+secoes[2].itens[1].pontos = [
+  "Massa magra não equivale a músculo esquelético; os percentuais do Quadro 3 são indicadores indiretos [2].",
+  "Déficit calórico intenso, proteína insuficiente e ausência de exercício resistido agravam a perda muscular [7].",
+  "O risco é maior em idosos, pessoas com baixa massa ou função muscular, pré-fragilidade ou fragilidade [5]."
+];
+secoes[2].itens[1].lacunas = [
+  "A significância clínica da perda de massa magra permanece incerta; ECRs não mostraram dano em nível populacional [5].",
+  "A função muscular e os desfechos de longo prazo não são avaliados de modo consistente nos ensaios [5]."
+];
+secoes[2].itens[1].divergencias = [];
+
+/* ---------- 3.3 Estratégias nutricionais para preservar massa muscular ---------- */
+secoes[2].itens[2].corpo = [
+  {
+    paragrafos: [
+      "As fontes convergem em que a preservação muscular deve ser tratada como prioridade do cuidado nutricional, e não como efeito colateral a ser apenas observado. Uma dieta bem planejada, com ingestão proteica adequada, pode mitigar a perda de massa magra durante a redução de peso [12]. Por outro lado, a restrição energética intensa, se não equilibrada por proteína e atividade física adequadas, pode agravar a perda muscular, e o efeito anorexígeno dos fármacos pode levar a ingestão proteica abaixo da recomendada [7].",
+      "Para garantir consumo energético suficiente, propõem-se pisos pragmáticos de cerca de 1.200 kcal/dia para mulheres e 1.500 kcal/dia para homens, de maneira individualizada, considerando idade, tamanho corporal, atividade física, velocidade de perda de peso e comorbidades [2].",
+      "Para assegurar ingestão proteica adequada, recomenda-se priorizar proteínas em cada refeição, antes dos carboidratos; distribuí-las ao longo do dia, de forma relativamente igual entre as refeições, para estimular a síntese proteica muscular; variar entre fontes magras animais (aves, peixes, ovos, laticínios com baixa gordura) e vegetais (leguminosas, tofu, feijões); e recorrer a suplementos nutricionais orais (bebidas proteicas ou smoothies) quando o apetite estiver reduzido [9]. A abordagem food-first prioriza a proteína alimentar e usa suplementos orais apenas quando necessário, com refeições menores, alimentação mais lenta, alimentos macios ou menos gordurosos durante a náusea e separação dos líquidos das refeições quando há saciedade precoce intensa [14]."
+    ]
+  }
+];
+secoes[2].itens[2].pontos = [
+  "Tratar a preservação muscular como prioridade do cuidado nutricional [12].",
+  "Garantir piso energético (cerca de 1.200 kcal/dia para mulheres e 1.500 kcal/dia para homens, individualizado) [2].",
+  "Priorizar proteína em cada refeição e usar suplementos orais quando o apetite estiver reduzido [9,14]."
+];
+secoes[2].itens[2].lacunas = [];
+secoes[2].itens[2].divergencias = [];
+
+/* ---------- 3.4 Proteína e distribuição proteica ---------- */
+secoes[2].itens[3].corpo = [
+  {
+    paragrafos: [
+      "As metas proteicas divergem entre as fontes por dois motivos. O primeiro é a base do cálculo: na obesidade, não está definido se a meta deve se basear no peso real, no peso corrigido (ajustado ou ideal) ou na massa livre de gordura, pois o peso real pode superestimar a necessidade [10]. O peso ajustado é proposto como base padrão para a prescrição em g/kg, com o peso ideal como alternativa conservadora [2], ao passo que a faixa de 1,2 a 1,5 g/kg/dia é expressa em peso real nos consensos atuais sobre agonistas de GLP-1R e GIPR [14]. O segundo motivo é a população e o objetivo: a faixa de 1,0 a 1,3 g/kg/dia refere-se à preservação da massa muscular na obesidade sarcopênica [4], enquanto outras propostas sugerem de 1,5 a 2,0 g/kg/dia [9,12]. As metas atuais derivam de consensos, e a evidência direta de dose específica para esses fármacos é limitada [14]. As metas por fonte estão reunidas na seção 4.1.",
+      "Deve-se comunicar ao paciente que o aumento isolado do consumo proteico não basta para preservar a massa muscular na ausência de treinamento resistido estruturado e que, quando acima da necessidade de reparo e crescimento muscular, o excesso de proteína pode ser convertido em gordura pelo fígado e aumentar a adiposidade visceral [10].",
+      "A distribuição da proteína ao longo do dia é importante, pois o baixo apetite costuma deslocar a ingestão para uma única grande refeição noturna: em uma coorte de usuários, cerca de 40% da proteína diária foi consumida no jantar. Em idosos, distribuir a proteína entre as refeições aumenta a chance de que cada ocasião atinja o limiar anabólico [14]. Recomenda-se dividi-la em três ou quatro ocasiões de 0,3 a 0,4 g/kg, de modo a alcançar cerca de 2,5 a 3,0 g de leucina por refeição; concentrá-la na primeira refeição, para contornar a anorexia matinal; e considerar a caseína antes de dormir em pacientes fisicamente ativos ou em risco de sarcopenia [2]. O lanche proteico noturno é indicado em populações específicas, como pessoas com doença hepática [9]. Consumir os alimentos proteicos no início da refeição aumenta a probabilidade de ingestão suficiente, e fontes líquidas ou semissólidas auxiliam nas fases de titulação com menor tolerância a sólidos [10]. O reforço das metas proteicas deve ser longitudinal, idealmente com o envolvimento de um nutricionista [14].",
+      "Como ressalva, para pacientes com doença renal crônica (DRC) nos estágios G3 a G5 não dialíticos, a recomendação proteica se aproxima de 0,8 g/kg/dia e deve ser avaliada individualmente com nefrologista; a ingestão sustentada acima de 1,3 g/kg/dia deve ser evitada, salvo indicação específica [2].",
+      "Quanto aos tipos de proteína, incentivam-se feijões, ervilhas, lentilhas, grãos integrais, laticínios, frutos do mar, ovos e aves magras, com moderação ou redução de carnes vermelhas e processadas. Alimentos de menor volume e densos em nutrientes, como peixe, ovos, iogurte grego, queijo cottage, castanhas e sementes, incluindo suas pastas (manteiga de amendoim ou de amêndoa), são opções práticas quando o apetite está reduzido [10]. Em padrões vegetarianos e veganos, enfatizam-se fontes vegetais densas em leucina, como a soja, com alimentos fortificados ou suplementos de aminoácidos essenciais, quando necessário. Em qualquer caso, devem ser prescritas proteínas de alto valor biológico, sem comprometer a qualidade global da dieta [2]."
+    ]
+  }
+];
+secoes[2].itens[3].pontos = [
+  "A meta proteica depende do peso de referência (real, ajustado, ideal ou massa livre de gordura) e do objetivo clínico [2,4,10].",
+  "Distribuir a proteína em três ou quatro refeições de 0,3 a 0,4 g/kg (cerca de 2,5 a 3,0 g de leucina), começando a refeição pela proteína [2,10].",
+  "Na DRC G3 a G5 não dialítica, a meta se aproxima de 0,8 g/kg/dia, com avaliação do nefrologista [2]."
+];
+secoes[2].itens[3].lacunas = [
+  "A evidência direta de dose proteica específica para esses fármacos é limitada [14].",
+  "Proteína isolada, sem treinamento resistido estruturado, não basta para preservar o músculo [10]."
+];
+secoes[2].itens[3].divergencias = [];
+
+/* ---------- 3.5 Exercício físico e preservação da massa muscular ---------- */
+secoes[2].itens[4].corpo = [
+  {
+    paragrafos: [
+      "O treinamento resistido é a intervenção mais consistentemente indicada para atenuar a perda de massa magra durante a perda de peso [5]. O treinamento resistido e o combinado reduzem de forma consistente a perda de massa livre de gordura sob restrição calórica, sem prejudicar a redução de gordura, e superam o aeróbico isolado; maior frequência de atividade física associa-se, de modo independente, à melhor preservação muscular [14]. Por isso, o treinamento resistido é componente central, e não opcional, do cuidado nutricional, sobretudo quando associado à ingestão proteica adequada [2], e deve integrar o manejo da obesidade [16]. A elevação isolada da ingestão proteica tende a ser insuficiente na ausência de treinamento resistido estruturado [10]. Essas recomendações se apoiam em evidência indireta, de contextos de restrição dietética, e a resposta específica à terapia depende de ensaios dedicados [14].",
+      "Na prescrição, as fontes convergem em um mínimo de duas a três sessões semanais envolvendo grandes grupos musculares, com progressão gradual conforme aptidão basal, sintomas e tolerância [2,5,14]. Em adultos com obesidade, recomendam-se exercícios multiarticulares com cargas moderadas, tempo controlado e descanso adequado, mantendo volume semanal de ao menos 6 a 10 séries por grupo muscular e acompanhamento por educador físico [8]. O treinamento resistido de moderada a alta intensidade, estruturado pelo modelo Frequência, Intensidade, Tempo, Tipo, Volume e Progressão (FITT-VP), é a base geral proposta, com treinamento intervalado de alta intensidade (HIIT) supervisionado, quando apropriado, e treino de potência reservados a pacientes selecionados [5]. Como as metas das diretrizes muitas vezes não são atingíveis, os \"exercise snacks\" (curtos períodos de exercício) são recomendados para melhorar a aptidão de modo mais acessível aos menos ativos, como exercícios com faixas elásticas duas vezes ao dia por cinco minutos ou levantar pesos durante os comerciais de televisão [9]. No início do tratamento, diante de fadiga ou náusea, a conduta é começar com caminhadas leves e curtas e resistência leve, progredindo conforme a tolerância; o exercício com sustentação de peso, associado a cálcio e vitamina D, contribui para reduzir o risco de osteoporose [11].",
+      "O exercício aeróbico e a atividade habitual têm papel complementar: melhoram a aptidão cardiorrespiratória, a sensibilidade à insulina e a manutenção do peso [14], e a combinação com o resistido otimiza aptidão e força, atenuando o duplo risco da obesidade sarcopênica [5].",
+      "A adesão é o principal obstáculo, limitada por fadiga, efeitos gastrointestinais e menor disponibilidade energética, principalmente na titulação; em idosos e em pessoas com DM2 há barreiras adicionais (mobilidade, medo de lesão, neuropatia e comorbidades ortopédicas). Sem supervisão profissional, duas sessões semanais são mais factíveis que protocolos idealizados, e as recomendações devem ser individualizadas, realistas e sensíveis à fase do tratamento [14]. Em pessoas com DM2 em uso de outras terapias hipoglicemiantes, é preciso atenção a variações glicêmicas e à hipoglicemia; recomenda-se ainda distribuir a proteína ao longo do dia, fazer uma refeição proteica de boa qualidade após os treinos e recorrer a suplementos hiperproteicos em dias de apetite reduzido [2]."
+    ]
+  }
+];
+secoes[2].itens[4].pontos = [
+  "O treinamento resistido é componente central do cuidado, em associação à proteína adequada [2,5].",
+  "Mínimo de duas a três sessões semanais com grandes grupos musculares e progressão gradual [2,5,14].",
+  "Para quem é pouco ativo, \"exercise snacks\" são uma alternativa acessível [9]."
+];
+secoes[2].itens[4].lacunas = [
+  "As recomendações se apoiam em evidência indireta e em raciocínio fisiológico; faltam ensaios com os fármacos que comparem frequência, volume e supervisão [14]."
+];
+secoes[2].itens[4].divergencias = [];
+
+/* ============================================================
+   CONTEÚDO DA SEÇÃO 4 — TERAPIA NUTRICIONAL
+   ============================================================ */
+
+/* ---------- 4.1 Macronutrientes e micronutrientes ---------- */
+secoes[3].itens[0].corpo = [
+  {
+    paragrafos: [
+      "Energia. As terapias com incretinas reduzem a ingestão de todos os macronutrientes [5]. A redução espontânea é dose-dependente e decorre de vias centrais do apetite e, ao menos transitoriamente, do esvaziamento gástrico retardado; há mudanças pequenas, porém favoráveis, na seleção de macronutrientes (menor densidade energética e menos alimentos discricionários) [2]. Como a adequação de micronutrientes depende da energia total consumida, a restrição calórica agressiva eleva o risco de inadequação quando não há seleção alimentar cuidadosa ou suplementação. Por isso, recomendam-se pisos energéticos pragmáticos de cerca de 1.200 kcal/dia para muitas mulheres e 1.500 kcal/dia para muitos homens, individualizados por idade, tamanho corporal, atividade física, velocidade de perda de peso e comorbidades [2]. O consenso de especialistas usa limiares semelhantes para classificar o risco: ingestão inferior a 1.500 kcal/dia indicaria risco elevado de deficiência, e inferior a 1.200 kcal/dia justificaria considerar suplementação [5].",
+      "Proteína. As metas variam entre as fontes (quadro abaixo). Parte da diferença decorre do peso de referência adotado (ajustado ou alvo) e não apenas de divergência clínica [2,7].",
+      "Recomenda-se priorizar fontes de proteína de alta qualidade, com metas de 0,3 a 0,4 g/kg por refeição, de modo a alcançar de 2,5 a 3,0 g de leucina, e concentrar o consumo na primeira refeição, para contornar a anorexia matinal [2]. Também se sugere distribuir a proteína entre as refeições e iniciar cada refeição por uma pequena porção proteica, para otimizar a saciedade e a síntese proteica muscular [5]. Uma coorte relatou que maior proporção de proteína vegetal se correlacionou a maior perda de peso e a menor perda de massa magra, e os autores supõem que o efeito desfavorável da proteína animal possa refletir o consumo simultâneo de ultraprocessados ricos em sódio e gordura saturada, o que requer mais investigação [7].",
+      "Demais macronutrientes e padrão alimentar. As fontes oferecem orientações sobre a qualidade do padrão alimentar, e não metas numéricas. Aconselha-se priorizar a densidade de nutrientes, e não apenas a redução calórica, com alimentos que combinem proteína e micronutrientes (laticínios ou alternativas fortificadas, ovos, leguminosas, pescados, carnes magras, oleaginosas e vegetais); quem faz apenas uma ou duas refeições pequenas ao dia pode precisar de aconselhamento explícito para priorizar alimentos ricos em nutrientes [18]. O padrão deve envolver ampla variedade de alimentos minimamente processados (frutas, vegetais, grãos integrais, leguminosas, proteínas magras, castanhas, sementes e óleos vegetais), com redução de ultraprocessados, carboidratos refinados, bebidas açucaradas e carnes vermelhas e processadas, em refeições porcionadas e em intervalos regulares; padrões restritivos, como o cetogênico e o jejum intermitente, devem ser monitorados para não agravar deficiências [8]. O padrão mediterrâneo tem forte base cardiometabólica e é compatível com o menor apetite e volume das refeições, com variante hiperproteica potencialmente vantajosa para manter a massa magra. A restrição moderada de carboidratos (< 130 g/dia) pode auxiliar a glicemia em pessoas com DM2, mas o risco de baixa ingestão de fibras e de constipação exige atenção, e abordagens híbridas cetogênico-mediterrâneas têm efeitos metabólicos de curto prazo heterogêneos e dados de longo prazo limitados [21]. Recomenda-se monitorar os carboidratos para evitar complicações relacionadas à cetose, sobretudo em pessoas com diabetes [1], e um plano alimentar individualizado que minimize as oscilações entre dias úteis e fins de semana [7]. Quanto aos lipídios, não há metas: a orientação se restringe a evitar alimentos gordurosos durante a náusea [2] e a optar por gorduras líquidas insaturadas [5].",
+      "Micronutrientes. Pessoas com obesidade frequentemente têm estado micronutricional basal subótimo, sobretudo de vitaminas D, A e E e de ferro, além de folato, vitamina B12, zinco, magnésio, cálcio, potássio, fibra e colina [1,2,8]. A terapia não está estabelecida como causa direta independente, embora a menor ingestão, a náusea, a saciedade precoce e os vômitos possam reduzir a qualidade da dieta e elevar o risco nos indivíduos suscetíveis [2]. O declínio calórico costuma durar de três a seis meses, e reservas nutricionais prévias podem compensá-lo, de modo que é importante identificar pacientes vulneráveis antes do início do tratamento [1]. Propõe-se monitoramento liderado por nutricionista, resumido abaixo [2].",
+      "Dietas vegetarianas e veganas exigem planejamento prévio de suplementação de B12 e de alimentos fortificados; na DRC não dialítica de estágios 3 a 5, a suplementação indiscriminada deve ser evitada, com decisões coordenadas com nefrologista [2]."
+    ]
+  }
+];
+secoes[3].itens[0].pontos = [
+  "Todos os macronutrientes diminuem; a adequação de micronutrientes depende da energia total consumida [2,5].",
+  "Pisos energéticos pragmáticos: cerca de 1.200 kcal/dia (mulheres) e 1.500 kcal/dia (homens), individualizados [2].",
+  "Metas de proteína variam de 1,0 a 2,0 g/kg/dia conforme a base de cálculo e o objetivo; priorizar proteína de alta qualidade, distribuída entre as refeições [2,4,5].",
+  "Identificar pacientes vulneráveis a deficiências antes do início do tratamento [1]."
+];
+secoes[3].itens[0].lacunas = [
+  "Faltam estudos prospectivos com avaliação sistemática de micronutrientes e comparação direta entre monoagonistas e agonistas duais; os delineamentos disponíveis não permitem estimar incidência nem causalidade [18].",
+  "Há lacuna sobre quais nutrientes exigem monitoramento regular nesse tipo de tratamento [17]."
+];
+secoes[3].itens[0].divergencias = [];
+
+/* ---------- 4.2 Hidratação ---------- */
+secoes[3].itens[1].corpo = [
+  {
+    paragrafos: [
+      "Os incretinomiméticos retardam a motilidade intestinal e aumentam o risco de constipação, e vômitos ou diarreia elevam o risco de desidratação, agravado pela supressão do apetite e da sede [5]. Entre as prioridades do suporte nutricional clínico está a prevenção da desidratação e do desequilíbrio eletrolítico, por meio de orientação regular sobre a ingestão de líquidos [1]. Contudo, não há evidência suficiente de que aumentar apenas a ingestão hídrica beneficie a constipação crônica [5].",
+      "A meta de líquidos se apoia em recomendações de especialistas e em plausibilidade fisiológica. Recomenda-se equilíbrio hídrico de 2,0 a 2,5 L/dia, com ajuste para clima quente ou atividade física intensa e individualização em situações de restrição hídrica, como insuficiência cardíaca e DRC. Orienta-se priorizar a água, usar outros líquidos sem calorias como adjuvantes e evitar cafeína e álcool, em razão da diurese aguda [5]. A meta diária pode ser atingida com a distribuição de, no mínimo, 11 a 15 copos de água por dia [13].",
+      "Em pessoas com DRC, os eventos adversos gastrointestinais e a baixa ingestão hídrica consequente podem predispor à desidratação e à lesão renal aguda (LRA), o que exige atenção à hidratação e à função renal durante o escalonamento da dose [21]. Falta evidência direta ligando esses fármacos à LRA por desidratação, embora eventos gastrointestinais graves ou ingestão muito reduzida possam, plausivelmente, aumentar o risco por depleção volêmica [5]."
+    ]
+  }
+];
+secoes[3].itens[1].pontos = [
+  "Referência: 2,0 a 2,5 L/dia de líquidos, com ajustes para calor, atividade física intensa e restrição hídrica [5].",
+  "Priorizar água; evitar cafeína e álcool [5].",
+  "Em DRC, vigiar hidratação e função renal durante o escalonamento [21]."
+];
+secoes[3].itens[1].lacunas = [
+  "A meta hídrica se apoia em opinião de especialistas e plausibilidade fisiológica [5].",
+  "Não há evidência direta ligando esses fármacos à LRA por desidratação [5]."
+];
+secoes[3].itens[1].divergencias = [];
+
+/* ---------- 4.3 Fibras ---------- */
+secoes[3].itens[2].corpo = [
+  {
+    paragrafos: [
+      "A ingestão de fibras tende a ser baixa em usuários de incretinomiméticos: foram relatadas médias de 14,5 g/dia, cerca de metade dos 28 g/dia de referência [1], e de 7,2 g/dia [7]. A supressão do apetite pode reduzir o consumo de fibras e contribuir para a constipação. Recomenda-se meta de ≥ 25 g/dia, individualizada pela terapia nutricional (densidade de 12,6 g/1.000 kcal), reconhecendo que alcançá-la é difícil com ingestão inferior a 1.500 kcal/dia [5] ou com restrição a menos de 130 g de carboidratos por dia [21].",
+      "Para a constipação, indica-se como primeira linha o aumento gradual das fibras alimentares, com líquidos adequados, movimentação regular e alimentos-fonte específicos, como kiwi ou ameixa; se o quadro persistir, propõe-se suplemento de psilio, titulado de forma gradual, com líquidos e monitoramento, de maneira complementar à estratégia alimentar [5]. As fibras solúveis e prebióticas são uma opção prática para a constipação e a baixa ingestão de fibras, avaliando-se a tolerância individual pelo risco de plenitude, distensão e náusea [14]. Fibras insolúveis podem auxiliar na constipação, enquanto as solúveis (psilio, pectina, polidextrose e goma guar parcialmente hidrolisada) têm ação antidiarreica; o psilio em dose superior a 10 g/dia por, no mínimo, quatro semanas melhorou a frequência e a consistência das evacuações na constipação crônica, com maior eficácia entre 20 e 25 g/dia e cerca de 500 mL de líquidos [4].",
+      "A fermentação das fibras gera ácidos graxos de cadeia curta, que estimulam a secreção de GLP-1 e de PYY, e as fibras são consideradas adjuvantes potenciais da terapia [4]. Em estudos pré-clínicos e clínicos, os metabólitos da fermentação estimulam o GLP-1 por receptores acoplados à proteína G (GPR41 e GPR43) [11]. Contudo, os benefícios da combinação com os agonistas ainda não foram demonstrados, e o excesso de fibras pode agravar o retardo do esvaziamento gástrico e o desconforto gastrointestinal, de modo que o aumento deve ser gradual [4]. A microbiota é um elo mecanístico emergente, sem causalidade humana estabelecida, e não deve ser alvo clínico específico [21]. Na prática, as fontes convergem em elevar a ingestão para cerca de 25 g/dia, de modo progressivo, acompanhando a tolerância e com ingestão hídrica adequada."
+    ]
+  }
+];
+secoes[3].itens[2].pontos = [
+  "A ingestão de fibras costuma ser baixa (7,2 a 14,5 g/dia); meta de ≥ 25 g/dia, com aumento gradual [1,5,7].",
+  "Constipação: primeiro, fibras alimentares com líquidos (kiwi, ameixa); depois, psilio titulado [5].",
+  "O excesso de fibras pode agravar o retardo gástrico e o desconforto [4]."
+];
+secoes[3].itens[2].lacunas = [
+  "Os benefícios da combinação de fibras com os agonistas ainda não foram demonstrados [4].",
+  "A microbiota não deve ser alvo clínico específico, pois não há causalidade humana estabelecida [21]."
+];
+secoes[3].itens[2].divergencias = [];
+
+/* ---------- 4.4 Suplementação ---------- */
+secoes[3].itens[3].corpo = [
+  {
+    paragrafos: [
+      "A suplementação deve ser individualizada e guiada por exames e sintomas. As doses abaixo são as descritas nas fontes, e a maior parte da evidência é indireta, extraída de restrição calórica, de idosos e de nutrição bariátrica, sem ensaios clínicos randomizados específicos para usuários de incretinomiméticos."
+    ]
+  }
+];
+secoes[3].itens[3].pontos = [
+  "Individualizar a suplementação por exames, sintomas e risco; a conduta é, em geral, sustentada por evidência indireta [14].",
+  "Tiamina é urgência diante de vômitos persistentes, restrição calórica extrema ou suspeita de encefalopatia de Wernicke [2,18].",
+  "Ferro, vitamina D, B12 e folato devem acompanhar os exames laboratoriais [2,14,19]."
+];
+secoes[3].itens[3].lacunas = [
+  "Nenhuma das condutas do Quadro 6 tem ensaio clínico randomizado de intervenção direta em usuários desses fármacos [14]."
+];
+secoes[3].itens[3].divergencias = [];
+
+/* ---------- 4.5 Outros aspectos da terapia nutricional ---------- */
+secoes[3].itens[4].corpo = [
+  {
+    paragrafos: [
+      "Papel do nutricionista e seguimento. O nutricionista tem papel central na terapia nutricional de apoio às terapias de estilo de vida, farmacológica e cirúrgica. A associação da terapia medicamentosa ao aconselhamento dietético deve favorecer a adesão, prevenir e manejar os efeitos gastrointestinais, sobretudo no início e no aumento de dose, e promover a adequação nutricional, abordando automonitoramento, escolhas alimentares, horários, tipos de alimentos, preparo, porções e resolução de problemas. O início do tratamento deve ser individualizado, com foco na saúde física e mental e não apenas no peso, garantindo que a velocidade de titulação e a restrição calórica respondam às necessidades de cada pessoa: alguns precisam perder peso mais rapidamente (por exemplo, para elegibilidade cirúrgica), enquanto outros se beneficiam de titulação mais gradual. A avaliação dos determinantes sociais da saúde ajuda a identificar barreiras de acesso e de adesão [10]. Programas multidisciplinares que integram médicos especialistas em obesidade, nutricionistas e profissionais de saúde comportamental parecem melhor posicionados para abordar os determinantes fisiológicos, nutricionais e comportamentais do sucesso do tratamento, e o suporte nutricional é fator crítico no escalonamento inicial e nas transições de dose para a manutenção ou a descontinuação. Na ausência de ensaios comparativos, a frequência do seguimento deve ser individualizada por fase de escalonamento, sintomas, risco nutricional, comorbidades e acesso, podendo ser espaçada para cada 3 a 6 meses após dose de manutenção estável [21]. Sempre que possível, o paciente deve ser encaminhado a acompanhamento especializado; em casos limitados, recorre-se à educação simplificada, com foco na adequação de micronutrientes, na preservação de massa magra por distribuição proteica e treinamento resistido e no monitoramento agendado para detectar problemas precocemente [2].",
+      "Estilo de vida e educação. Sono, manejo do estresse, redução do uso de substâncias e conexões sociais positivas são estratégias adjuvantes. O sono prejudicado associa-se a resistência à insulina, aumento da fome e ganho de peso e pode reduzir os benefícios dos agonistas; o estresse crônico favorece o ganho de peso e o desejo por ultraprocessados; e o encaminhamento para terapia cognitivo-comportamental ou intervenções baseadas em mindfulness pode auxiliar a manutenção da perda de peso e o controle do estresse [10]. Pacientes podem interpretar erroneamente os incretinomiméticos como substitutos da alimentação saudável e da atividade física, o que torna essencial a educação alimentar e nutricional (EAN) pelo nutricionista. Entrevista motivacional, estratégias focadas em sintomas, estruturas simples de refeição e metas práticas baseadas em hábitos podem ampliar a adesão, enquanto suporte profissional frequente, orientação antecipatória e manejo dos efeitos colaterais auxiliam a reduzir a descontinuação [8]. Com semaglutida, a adição de aconselhamento dietético com exercício foi associada a menor alimentação emocional e em resposta a estímulos externos e a menos episódios de compulsão alimentar; com liraglutida, a terapia comportamental intensiva se associou a menos relatos de fome e de preocupação com comida [3].",
+      "Comportamento alimentar e saúde mental. Pessoas com obesidade apresentam taxas maiores de comportamentos alimentares transtornados e de transtornos alimentares (TA). Embora a evidência com incretinas seja escassa e heterogênea, a perda de peso e a supressão do apetite podem mimetizar comportamentos semelhantes aos desses transtornos, o que justifica breve investigação de rotina, na linha de base e no seguimento, com escalonamento para avaliação especializada quando indicado. Indica-se o uso de instrumentos validados pela equipe multidisciplinar, como Dutch Eating Behavior Questionnaire, Binge-Eating Scale, Binge-Eating Disorder Screener-7 e Sick, Control, One Stone, Fat, Food [5]. Podem surgir dificuldades emocionais inesperadas, como medo de perder o acesso ao tratamento, expectativas não atendidas, perda de identidade, perda de estratégias alimentares de enfrentamento e preocupações com estigma; quando o nutricionista tem treinamento adequado, pode considerar entrevista motivacional, aconselhamento centrado na pessoa e abordagens de terapia de aceitação e compromisso e terapia cognitivo-comportamental, com comunicação respeitosa e inclusiva quanto ao peso [5]. Diante de doença mental grave, sintomas de TA, uso de substâncias ou álcool, instabilidade psicossocial ou sofrimento emergente, deve-se escalonar para suporte psicológico ou psiquiátrico. Ensaios e dados observacionais não indicam aumento de suicídio, mas a evidência em doença mental grave ainda é escassa, o que exige monitoramento estratificado por risco, e a evidência de substituição de recompensa pelo álcool é limitada [5]. Pessoas com histórico de TA devem ser encaminhadas a especialistas em obesidade e TA, e quadros restritivos são contraindicações gerais ao uso desses fármacos [10].",
+      "Manutenção e suspensão. Em meta-análise de oito ensaios com 2.372 participantes, o reganho foi proporcional ao peso perdido, com média de 2,20 kg após a suspensão da liraglutida e de 9,69 kg após a de semaglutida ou tirzepatida; a suspensão também reverteu melhorias metabólicas, como HbA1c e lipídios. Por isso, esses fármacos devem ser vistos como tratamentos crônicos, e não como auxiliares de curto prazo, com intervenção nutricional e comportamental sustentada, programas estruturados de manutenção e seguimentos regulares [8]. Na manutenção após 6 a 12 meses, propõe-se revisar os pisos energéticos e a distribuição proteica, adotar quantidade proteica de manutenção (frequentemente ≥ 1,2 g/kg/dia), manter treinamento resistido de duas a três vezes por semana e checar anualmente a composição corporal, os exames laboratoriais e os testes funcionais [2]."
+    ]
+  }
+];
+secoes[3].itens[4].pontos = [
+  "O nutricionista atua no início e no escalonamento, na adesão, no manejo dos sintomas e na adequação nutricional, preferencialmente em equipe multidisciplinar [10,21].",
+  "Rastrear comportamento alimentar transtornado na linha de base e no seguimento; escalonar para suporte psicológico ou psiquiátrico quando indicado [5].",
+  "Tratar como terapia crônica: a suspensão leva a reganho, e a manutenção exige intervenção nutricional e comportamental sustentada [8]."
+];
+secoes[3].itens[4].lacunas = [
+  "Não há ensaios comparativos sobre a frequência ideal de seguimento [21].",
+  "A evidência sobre incretinas e comportamentos alimentares transtornados é escassa e heterogênea; em doença mental grave, também é escassa [5]."
+];
+secoes[3].itens[4].divergencias = [];
+
+/* ============================================================
+   CONTEÚDO DA SEÇÃO 5 — SINTOMAS GASTROINTESTINAIS
+   ============================================================ */
+
+/* ---------- 5.1 Náuseas e vômitos ---------- */
+secoes[4].itens[0].corpo = [
+  {
+    paragrafos: [
+      "A náusea é o evento adverso mais comum da terapia com incretinas e associa-se de forma estreita ao esvaziamento gástrico retardado e à sinalização de distensão gástrica. Manifesta-se com maior intensidade nos primeiros dias após a aplicação ou o aumento de dose; comer além da primeira sensação de plenitude pode precipitar náusea e vômito, por reduzir a depuração e favorecer a retenção gástrica [21]. Os episódios de vômito são mais prováveis após refeições volumosas [10].",
+      "O manejo nutricional se concentra no controle de volume, ritmo e composição da refeição. Recomenda-se parar de comer ao surgir a saciedade e priorizar refeições menores e estruturadas, em vez de poucas refeições volumosas [13,21]. Alguns pacientes deixam de se alimentar por causa da náusea, o que agrava os sintomas e reduz a ingestão; nesses casos, orienta-se um café da manhã leve e pequenas refeições a cada três ou quatro horas, com hidratação adequada [10]. Refeições com menor teor de gordura costumam ser mais bem toleradas, pois a gordura retarda ainda mais o esvaziamento gástrico. Nos períodos sintomáticos, preparações com menos gordura e carboidratos de fácil digestão são preferíveis a alimentos gordurosos e muito temperados, e é recomendado evitar frituras, alimentos gordurosos e odores fortes. Alimentos frios ou em temperatura ambiente tendem a causar menos náusea do que pratos quentes e aromáticos [8,21].",
+      "A dieta branda, composta de alimentos macios, bem cozidos, pobres em fibras e sem especiarias, pode ser usada por períodos mais prolongados, e a dieta Banana, Rice, Applesauce and Toast (BRAT) pode aliviar episódios agudos de náusea e vômito. No início do tratamento e durante o escalonamento, podem-se considerar alimentos líquidos ou dieta de baixo resíduo [11]. Gengibre, maçã e hortelã são indicados como medidas conservadoras, sobretudo nos 30 minutos seguintes à aplicação do medicamento [13], e os chás de gengibre e de hortelã podem beneficiar alguns pacientes [10,11]. O uso de canudo deve ser evitado, para reduzir a deglutição de ar [11], e álcool e bebidas gaseificadas devem ser moderados quando há náusea ou dispepsia [20].",
+      "A hidratação é prioridade nesse quadro, pois a menor ingestão de líquidos agrava náusea, fadiga e constipação e, em indivíduos vulneráveis, pode levar a complicações renais. Recomendam-se pequenos goles frequentes entre as refeições [21], e, na ocorrência de êmese, é essencial manter a hidratação e o equilíbrio eletrolítico [12]. Vômitos persistentes, com tontura, confusão ou fadiga, exigem atendimento de urgência e avaliação médica quanto à redução ou suspensão do tratamento, pois podem causar desidratação, distúrbios eletrolíticos e encefalopatia de Wernicke por deficiência de tiamina [5,20]."
+    ]
+  }
+];
+secoes[4].itens[0].pontos = [
+  "Parar de comer ao surgir a saciedade; refeições menores, estruturadas e com menos gordura [8,13,21].",
+  "Priorizar hidratação, em pequenos goles frequentes [21].",
+  "Gengibre, maçã e hortelã são medidas conservadoras; evitar canudo [11,13].",
+  "Vômitos persistentes com tontura, confusão ou fadiga exigem atendimento de urgência [5,20]."
+];
+secoes[4].itens[0].lacunas = [];
+secoes[4].itens[0].divergencias = [];
+
+/* ---------- 5.2 Constipação e diarreia ---------- */
+secoes[4].itens[1].corpo = [
+  {
+    paragrafos: [
+      "Constipação. A constipação é frequente durante o uso desses fármacos e pode persistir por mais tempo que a náusea, em razão do esvaziamento gástrico lento, da menor ingestão alimentar, da redução do bolo luminal e da baixa ingestão hídrica [21]. O manejo deve ser proativo, pois a constipação prolongada pode evoluir para diarreia reativa [10]. A primeira medida é avaliar o hábito intestinal anterior ao tratamento e corrigir previamente a constipação existente [20]. Durante o tratamento, recomenda-se a titulação gradual da fibra, e não o aumento abrupto, com meta individualizada de aproximadamente 25 g a 35 g por dia, priorizando fontes solúveis, como o psilio, associadas à hidratação adequada e à atividade física [21]. Também são indicados ingestão hídrica de pelo menos 2 litros por dia e o consumo de frutas como kiwi e ameixa, frutas secas, vegetais e grãos integrais, quando toleradas [11]; o aumento gradual de fibras solúveis e insolúveis favorece o trânsito intestinal [10]. A atividade física moderada a intensa contribui para a motilidade intestinal e reduz o risco de constipação [11]. Alimentos de menor viscosidade, com menos calorias, menor índice glicêmico e mais água, como certas frutas e vegetais, facilitam o esvaziamento gástrico, ao passo que alimentos ricos em proteínas ou gorduras o retardam e podem agravar a constipação, o que justifica sua limitação temporária em períodos de quadro agudo [10]. Essa recomendação deve ser conciliada com a necessidade de proteína para a preservação da massa muscular (seções 3.4 e 4.1). Quando as estratégias alimentares são insuficientes, a literatura descreve citrato de magnésio em pó, fibras em cápsulas ou pós e polietilenoglicol 3350 (macrogol) [10]. Laxantes e amolecedores fecais, quando necessários, são prescrições adjuvantes de competência médica [8,13,20].",
+      "Diarreia e distensão. São menos comuns e ocorrem sobretudo no início do tratamento ou no escalonamento rápido da dose, podendo refletir alterações do trânsito intestinal, dos ácidos biliares ou sensibilidade à gordura. A conduta nutricional inclui evitar refeições volumosas ou ricas em gordura, alimentos picantes, excesso de cafeína, álcool e polióis, como sorbitol, manitol e xilitol, comuns em doces, gomas de mascar e refrigerantes sem açúcar [8,10,13,21]. Em relação às fibras, as fontes divergem: orienta-se evitar temporariamente alimentos ricos em fibras, principalmente os com grãos e sementes [8,13], ou, em alternativa, usar fibra solúvel de forma temporária para dar volume às fezes [10,21]. A hidratação generosa é essencial, pois a desidratação por diarreia pode causar LRA, com ou sem doença renal preexistente [8,10]. Quando o quadro for persistente ou comprometer a ingestão alimentar ou a hidratação, sugere-se ajuste médico da dose [21]. O uso de probióticos no manejo da diarreia é divergente: uma revisão os aponta como possível adjuvante, principalmente quando a causa são antibióticos [11], enquanto outra indica que não há suporte de ECRs de alta qualidade nem consenso [8]."
+    ]
+  }
+];
+secoes[4].itens[1].pontos = [
+  "Constipação: aumento gradual de fibras (cerca de 25 a 35 g/dia), com pelo menos 2 L de líquidos e atividade física [11,21].",
+  "Quando a dieta não basta, há opções como citrato de magnésio, fibras em pó e macrogol; laxantes são de competência médica [8,10,13,20].",
+  "Diarreia: evitar refeições volumosas ou gordurosas, picantes, cafeína, álcool e polióis; hidratar generosamente [8,10,13,21]."
+];
+secoes[4].itens[1].lacunas = [
+  "Fibras na diarreia: as fontes divergem entre evitar temporariamente e usar fibra solúvel [8,10,13,21]."
+];
+secoes[4].itens[1].divergencias = [
+  "Probióticos: sem suporte de ECRs de alta qualidade nem consenso [8,11]."
+];
+
+/* ---------- 5.3 Dispepsia e refluxo gastroesofágico ---------- */
+secoes[4].itens[2].corpo = [
+  {
+    paragrafos: [
+      "A dispepsia e o refluxo gastroesofágico estão entre os eventos adversos gastrointestinais menos comuns do tratamento [10]. Ainda assim, o uso associa-se a risco duas vezes maior de doença do refluxo gastroesofágico (DRGE) [11], o que torna relevante o manejo alimentar desses sintomas.",
+      "Na dispepsia e na plenitude pós-prandial, a conduta atua sobre a composição e o horário das refeições: em exacerbações, alimentos leves, com baixo teor de gordura e de fibras, como sopas e preparações brandas, são mais bem tolerados. Rotineiramente, recomenda-se fracionar as refeições, evitar jantares volumosos e tardios, comer devagar, finalizar a refeição ao atingir a saciedade e evitar refeições gordurosas, fritas, picantes ou de grande volume, além de limitar álcool e bebidas gaseificadas [11,20].",
+      "Para mitigar o refluxo, recomendam-se porções menores, limitação de alimentos gordurosos ou picantes e permanência em posição ereta por duas a três horas após as refeições, evitando o decúbito pós-prandial [8,13]. Na DRGE, o manejo consiste em refeições pequenas e frequentes, eliminação dos alimentos gatilho, redução do volume alimentar à noite e minimização do álcool [10,11].",
+      "Para a eructação e a distensão abdominal, orienta-se limitar alimentos formadores de gases, como feijão, repolho e crucíferas, e bebidas gaseificadas, além de comer devagar [11,12]. A dieta com baixo teor de oligossacarídeos, dissacarídeos, monossacarídeos e polióis fermentáveis (FODMAP) pode ser considerada nos casos de distensão ou gases persistentes [11]. Quando os sintomas são persistentes ou graves, cabe à equipe médica a investigação diagnóstica, que inclui a DRGE, e a intervenção medicamentosa com agentes supressores de acidez gástrica [20]."
+    ]
+  }
+];
+secoes[4].itens[2].pontos = [
+  "Fracionar as refeições, evitar jantares volumosos e tardios e comer devagar [11,20].",
+  "Refluxo: porções menores, evitar gordura e picantes e manter posição ereta por duas a três horas após comer [8,13].",
+  "Sintomas persistentes ou graves: investigação e tratamento médicos [20]."
+];
+secoes[4].itens[2].lacunas = [];
+secoes[4].itens[2].divergencias = [];
+
+/* ---------- 5.4 Dor e desconforto abdominal ---------- */
+secoes[4].itens[3].corpo = [
+  {
+    paragrafos: [
+      "A dor abdominal acomete de 9% a 20% dos usuários desses fármacos. Em sua maioria, trata-se de desconforto leve, relacionado ao retardo do esvaziamento gástrico, à distensão e à plenitude abdominais [10].",
+      "O manejo nutricional da dor e do desconforto de intensidade leve a moderada baseia-se em refeições leves, pequenas e pouco temperadas [12]. Recomenda-se ainda limitar alimentos açucarados, bebidas adoçadas e preparações ricas em gordura, a fim de reduzir a carga osmótica das refeições [13], além de comer devagar e evitar alimentos que produzem gases [12]. A distensão abdominal acompanhada de dor pode ser atenuada com dieta de baixo teor de FODMAP, principalmente quando há suspeita de supercrescimento bacteriano no intestino delgado (SIBO): a literatura a recomenda por quatro a seis semanas, com espaçamento entre as refeições e evitando grandes quantidades de comida à noite [11]. A confirmação do diagnóstico, contudo, deve ser feita por profissional médico.",
+      "A dor abdominal deve ser avaliada conforme seu padrão, pois pode indicar diagnósticos que exigem condutas alternativas, como DRGE, colelitíase ou pancreatite [20]. Sintomas persistentes, graves ou progressivos são sinais de alarme e exigem reavaliação médica, com ajuste dietoterápico, ajuste de dose da terapia farmacológica e investigação de diagnósticos alternativos [21]."
+    ]
+  }
+];
+secoes[4].itens[3].pontos = [
+  "Refeições leves, pequenas e pouco temperadas; reduzir açúcares e gordura [12,13].",
+  "Dieta com baixo teor de FODMAP por quatro a seis semanas pode ser considerada em distensão com dor, com diagnóstico confirmado por médico [11].",
+  "Dor persistente, grave ou progressiva é sinal de alarme [21]."
+];
+secoes[4].itens[3].lacunas = [];
+secoes[4].itens[3].divergencias = [];
+
+/* ---------- 5.5 Saciedade precoce ---------- */
+secoes[4].itens[4].corpo = [
+  {
+    paragrafos: [
+      "A saciedade precoce decorre do retardo do esvaziamento gástrico e da ação central desses fármacos sobre o apetite [11] e, por ser um efeito esperado da terapia, o objetivo do manejo nutricional é assegurar ingestão suficiente de energia, macronutrientes, micronutrientes e líquidos. Nas primeiras semanas, ela pode levar à desidratação, o que exige que esta seja priorizada [8].",
+      "Os usuários devem ser orientados a respeitar os sinais de plenitude e a finalizar a refeição ao sentir plenitude confortável, a optar por porções menores e mais frequentes, priorizando as proteínas, com ingestão desacelerada, e a fazer refeições quando houver fome, o que auxilia a adaptação do padrão alimentar à menor capacidade de ingestão [13,20,21]. A inclusão de alimentos ricos em água em refeições menores e a oferta de líquidos entre as refeições contribuem para a hidratação sem aumentar o volume das refeições [11,21].",
+      "Nos casos de perda de apetite ou de ingestão alimentar muito baixa, é essencial garantir proativamente a adequação de micronutrientes, com consideração de suplementação de vitamina D, cálcio e multivitamínicos, com ênfase em vitaminas do complexo B e lipossolúveis, magnésio, ferro e zinco, para prevenir deficiências durante períodos de ingestão calórica reduzida. Como a obesidade também pode cursar com deficiências decorrentes de alterações metabólicas e da excreção de nutrientes, a suplementação oral deve ser avaliada de maneira individualizada [11]."
+    ]
+  }
+];
+secoes[4].itens[4].pontos = [
+  "Respeitar a plenitude; porções menores e mais frequentes, com prioridade para a proteína [13,20,21].",
+  "Alimentos ricos em água em refeições menores e líquidos entre as refeições [11,21].",
+  "Em ingestão muito baixa, avaliar suplementação individualizada de micronutrientes [11]."
+];
+secoes[4].itens[4].lacunas = [];
+secoes[4].itens[4].divergencias = [];
+
+/* ---------- 5.6 Sintomas graves ---------- */
+secoes[4].itens[5].corpo = [
+  {
+    paragrafos: [
+      "Os eventos adversos graves são raros, mas exigem monitoramento clínico durante o tratamento, sobretudo na titulação da dose [15]. O papel do nutricionista consiste em reconhecer os sinais de alarme, orientar o paciente a procurar atendimento e manter a hidratação e a ingestão enquanto o encaminhamento é realizado, pois o diagnóstico e a conduta cabem à equipe médica. Antes do início da terapia, o paciente deve ser orientado a entrar em contato imediato caso os sintomas gastrointestinais apareçam [10]. Constituem sinais de alarme vômitos persistentes, dor abdominal grave, distensão progressiva, desidratação e incapacidade de manter a ingestão oral [21]; vômitos excessivos acompanhados de tontura, confusão e fadiga demandam cuidado emergencial [20].",
+      "Desidratação e distúrbios eletrolíticos. A desidratação por náusea intensa, vômitos ou diarreia pode ocasionar palpitações e LRA, com ou sem doença renal preexistente, em geral por hipovolemia [10], o que torna a prevenção da desidratação a principal medida nutricional. Também pode resultar em distúrbios eletrolíticos (como hiponatremia e hipocalemia) e em deficiência de tiamina, com risco de encefalopatia de Wernicke, o que requer revisão clínica da terapia, hidratação e avaliação nutricional [1,5].",
+      "Doenças biliares. São o evento grave de maior relevância: em meta-análise, os fármacos associaram-se a maior risco de colelitíase, colecistite e doença biliar. Esses eventos ocorreram em 1,6% dos pacientes, e os fatores de risco incluem doses elevadas e uso prolongado (superior a 26 semanas). O mecanismo é incerto e pode envolver a perda rápida de peso e o esvaziamento retardado da vesícula biliar, secundário à supressão da secreção de colecistoquinina [13]. A literatura refere aumento de 50% no risco de colelitíase, e a dor abdominal deve ser investigada quanto a essa possibilidade, principalmente se acompanhada de perda ponderal rápida [11,20].",
+      "Pancreatite e obstrução intestinal. A associação com pancreatite aguda ou obstrução intestinal ainda é incerta [5,11,13]. Diante da suspeita de pancreatite, recomenda-se suspender a terapia farmacológica, sem reiniciá-la se o diagnóstico for confirmado [20]. Esses fármacos devem, em geral, ser evitados em pessoas com doença gastrointestinal grave preexistente, como a gastroparesia [20].",
+      "Cetoacidose. A cetoacidose, incluindo a euglicêmica, foi raramente relatada e pode relacionar-se à supressão do apetite, ao retardo do esvaziamento gástrico e à elevada redução de calorias e carboidratos, sobretudo em pessoas com diabetes. O risco aumenta com baixa ingestão de carboidratos, êmese prolongada, desidratação e ingestão inferior a 800 kcal por dia com carboidratos insuficientes, o que reforça a importância do monitoramento da ingestão energética e do encaminhamento clínico precoce [1]."
+    ]
+  }
+];
+secoes[4].itens[5].pontos = [
+  "Sinais de alarme: vômitos persistentes, dor abdominal grave, distensão progressiva, desidratação e incapacidade de manter a ingestão oral [21].",
+  "Conduta do nutricionista: reconhecer os sinais, orientar a busca de atendimento e manter hidratação e ingestão durante o encaminhamento [15].",
+  "Dor abdominal com perda de peso rápida deve ser investigada quanto a doenças biliares [11,20]."
+];
+secoes[4].itens[5].lacunas = [
+  "A associação com pancreatite aguda e obstrução intestinal permanece incerta [5,11,13]."
+];
+secoes[4].itens[5].divergencias = [
+];
+
+window.SITE = { config: config, secoes: secoes, referencias: referencias };
 })();
