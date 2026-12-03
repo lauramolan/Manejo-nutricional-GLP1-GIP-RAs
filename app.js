@@ -41,6 +41,8 @@
     sec.itens.forEach(function (it, i) { it.secao = sec; it.idx = i; subById[it.id] = it; subs.push(it); });
   });
   S.referencias.forEach(function (r) { refById[r.id] = r; r.citadaEm = []; });
+  var refPos = {};
+  S.referencias.forEach(function (r, i) { refPos[r.id] = i + 1; });
   subs.forEach(function (it) { it.refs.forEach(function (id) { if (refById[id]) refById[id].citadaEm.push(it.id); }); });
 
   /* ---------------------------------------------------------------
@@ -426,6 +428,7 @@
         '<nav class="nav" aria-label="Principal"><ul>' +
           '<li><a href="#/" data-nav="home">Página inicial</a></li>' +
           '<li class="has-mega"><button type="button" class="mega-btn" aria-expanded="false" aria-controls="mega">Tópicos principais ' + ICON.chevron + '</button></li>' +
+          '<li><a href="#/metodologia" data-nav="metodologia">Metodologia</a></li>' +
           '<li><a href="#/referencias" data-nav="referencias">Referências</a></li>' +
           '<li><a href="#/sobre" data-nav="sobre">Sobre</a></li>' +
         '</ul></nav>' +
@@ -689,10 +692,15 @@ function quadroHTML(q) {
           }).join('') + '</ol>' +
         '</article>' +
         '<div class="cards">' + others.map(function (sec) {
-          return '<article class="card reveal" data-tone="' + sec.id + '"><a class="card-head" href="#/' + sec.id + '"><h3>' + esc(sec.titulo) + '</h3></a>' +
-            '<p class="card-d">' + esc(sec.descricao) + '</p>' +
-            '<p class="card-c"><span class="card-go" aria-hidden="true">' + ICON.arrow + '</span></p>' +
-            '<div class="card-subs"><ul>' + sec.itens.map(function (it, k) { return '<li style="--k:' + k + '"><a href="#/' + it.id + '"><span class="sub-t">' + esc(it.titulo) + '</span><span class="sub-go" aria-hidden="true">' + ICON.arrow + '</span></a></li>'; }).join('') + '</ul></div></article>';
+        return '<article class="card reveal" data-tone="' + sec.id + '">' +
+          '<a class="card-head" href="#/' + sec.id + '">' +
+         '<h3>' + esc(sec.titulo) + '</h3>' +
+         '<span class="card-go" aria-hidden="true">' + ICON.arrow + '</span>' +
+          '</a>' +
+          '<p class="card-d">' + esc(sec.descricao) + '</p>' +
+         '<div class="card-subs"><ul>' + sec.itens.map(function (it, k) { 
+         return '<li style="--k:' + k + '"><a href="#/' + it.id + '"><span class="sub-t">' + esc(it.titulo) + '</span><span class="sub-go" aria-hidden="true">' + ICON.arrow + '</span></a></li>'; 
+         }).join('') + '</ul></div></article>';
         }).join('') + '</div>' +
       '</div></section>' +
 
@@ -781,7 +789,7 @@ function quadroHTML(q) {
     }
     if (it.refs.length || draft) {
       html += '<section class="blk refs reveal" id="refs" aria-labelledby="refs-t"><h2 id="refs-t">Referências da página</h2>' +
-        (it.refs.length ? '<ol class="ref-l">' + it.refs.map(function (id) { var r = refById[id]; return r ? '<li>' + refABNT(r).html + '</li>' : ''; }).join('') + '</ol>' : pending('Nenhuma referência vinculada a esta página ainda.')) + '</section>';
+        (it.refs.length ? '<ol class="ref-l">' + it.refs.map(function (id) { var r = refById[id]; return r ? '<li value="' + refPos[id] + '">' + refABNT(r).html + '</li>' : ''; }).join('') + '</ol>' : pending('Nenhuma referência vinculada a esta página ainda.')) + '</section>';
     }
     html += '<section class="blk cite reveal" id="citar" aria-labelledby="citar-t"><h2 id="citar-t">Como citar</h2><p class="cite-t" id="cite-p">' + cit.html + '</p>' +
       '<button type="button" class="btn-copy" data-copy="cite-p">' + ICON.copy + '<span>Copiar citação</span></button></section>';
@@ -835,14 +843,35 @@ toc.push(['subs', 'Subtópicos']);
     document.title = 'Sobre · ' + C.titulo;
   }
 
-  function pageMetodo() {
-    main.innerHTML = '<div class="wrap narrow page">' + breadcrumb([['Início', '#/'], ['Metodologia', '#/metodologia']]) +
-      '<header class="art-head reveal"><h1>Metodologia</h1><p class="lead">Como o conteúdo foi levantado e organizado.</p></header>' +
-      '<section class="blk prose reveal"><h2>Tipo de estudo</h2><p>Pesquisa aplicada com levantamento bibliográfico. O resultado é este site, destinado a profissionais da saúde.</p></section>' +
-      '<section class="blk prose reveal"><h2>Seleção das fontes</h2><p>Os artigos passaram por triagem de título e resumo. Bases de dados, descritores, período e critérios de inclusão e exclusão: <span class="pend">[a completar]</span>.</p></section>' +
-      '<section class="blk prose reveal"><h2>Extração e organização</h2><p>De cada estudo aceito foram extraídos os dados de identificação, o delineamento, o nível de evidência (Oxford), a amostra e os achados. Cada achado foi classificado em uma única seção do site, de acordo com o desfecho a que se refere. Os subtópicos evitam repetição: o que cabe em mais de uma página aparece em uma delas e é indicado nas demais pelo “Veja também”.</p></section>' +
-      '<section class="blk prose reveal"><h2>Lacunas e divergências</h2><p>Cada página registra o que a literatura revisada ainda não responde e os pontos em que os estudos divergem.</p></section>' +
-      '<section class="blk prose reveal"><h2>Limitações</h2><p><span class="pend">[a completar]</span></p></section></div>';
+    function pageMetodo() {
+    main.innerHTML = '<div class="wrap narrow page">' + 
+      breadcrumb([['Início', '#/'], ['Metodologia', '#/metodologia']]) +
+      
+      '<header class="art-head reveal"><h1>Metodologia</h1><p class="lead">Como o conteúdo foi levantado, selecionado e organizado para a construção deste website.</p></header>' +
+      
+      '<section class="blk prose reveal"><h2>Tipo de estudo</h2>' +
+      '<p>Este trabalho caracteriza-se como uma pesquisa de natureza aplicada, de abordagem qualitativa e caráter exploratório. O objetivo foi reunir, analisar e sistematizar evidências científicas sobre a terapia nutricional de usuários de agonistas dos receptores de GLP-1 e GIP no tratamento da obesidade, a fim de subsidiar a criação deste website, direcionado a nutricionistas e profissionais da saúde.</p></section>' +
+      
+      '<section class="blk prose reveal"><h2>Seleção das fontes</h2>' +
+      '<p>O levantamento bibliográfico foi realizado nas bases de dados PubMed, Research, Society and Development e no portal MDPI. Os descritores combinaram o eixo farmacológico (<em>GLP-1 receptor agonists</em>, <em>GIP/GLP-1 dual agonists</em>, <em>semaglutide</em>, <em>liraglutide</em>, <em>tirzepatide</em>), termos de nutrição (<em>nutrition</em>, <em>nutritional support</em>, <em>dietitian</em>) e a patologia (<em>obesity</em>).</p>' +
+      '<p>Foram consideradas publicações entre 2021 e agosto de 2026, nos idiomas português, inglês e espanhol. A triagem ocorreu em duas etapas: leitura de títulos e resumos, seguida de leitura do texto completo. Foram incluídos consensos institucionais, revisões sistemáticas, meta-análises, ensaios clínicos randomizados, estudos observacionais e revisões de literatura. Foram excluídas publicações duplicadas, sem relação direta com o escopo, ou com caráter predominantemente comercial e sem fundamentação científica robusta.</p>' +
+      '<p>Após a triagem, 21 estudos foram incluídos e suas informações foram categorizadas em cinco eixos temáticos principais: 1) Agonistas de GLP-1 e GIP; 2) Avaliação nutricional; 3) Composição corporal e massa muscular; 4) Terapia nutricional; e 5) Sintomas gastrointestinais.</p></section>' +
+      
+      '<section class="blk prose reveal"><h2>Extração e organização do conteúdo</h2>' +
+      '<p>De cada estudo aceito, foram extraídos dados de identificação, delineamento, amostra e achados. Cada achado foi classificado em uma única seção do site, de acordo com o desfecho a que se refere. Para evitar repetições, informações que transitam entre diferentes eixos aparecem em uma página principal e são referenciadas nas demais por meio de links cruzados (recurso "Veja também").</p>' +
+      '<p>As metas, condutas e recomendações descritas ao longo das páginas estão estritamente atreladas às fontes originais. As lacunas e divergências da literatura também foram registradas de forma transparente ao final de cada subtópico.</p></section>' +
+      
+      '<section class="blk prose reveal"><h2>Desenvolvimento do website</h2>' +
+      '<p>A implementação foi realizada com as linguagens HTML5 (estrutura), CSS3 (aparência e responsividade) e JavaScript (interatividade), elaboradas no Visual Studio Code. As ilustrações foram produzidas na plataforma Canva.</p>' +
+      '<p>Após o desenvolvimento, o site passou por uma etapa de verificação para assegurar o funcionamento adequado. Foram checados os links internos e externos, a navegação, a responsividade em diferentes telas, a acessibilidade dos elementos interativos e a consistência entre o conteúdo apresentado e as fontes científicas utilizadas.</p></section>' +
+      
+      '<section class="blk prose reveal"><h2>Uso de Inteligência Artificial</h2>' +
+      '<p>Plataformas de inteligência artificial (Claude e DeepSeek) foram utilizadas como ferramentas de apoio, exclusivamente para revisão textual, formatação técnica e auxílio na correção de erros de código não solucionáveis de forma autônoma. Todas as soluções e textos gerados foram posteriormente revisados e validados pela autora.</p></section>' +
+      
+      '<section class="blk prose reveal"><h2>Limitações</h2>' +
+      '<p>A maior parte da evidência científica reunida para compor este material consiste em revisões narrativas, consensos e estudos observacionais, e não em ensaios clínicos primários. Além disso, a escassa participação de profissionais de nutrição nos ensaios clínicos originais limita a consolidação de protocolos específicos e ferramentas de triagem validadas exclusivamente para usuários de incretinomiméticos.</p></section>' +
+      
+      '</div>';
     document.title = 'Metodologia · ' + C.titulo;
   }
 
